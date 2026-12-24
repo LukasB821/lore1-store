@@ -205,10 +205,12 @@ fieldset:disabled *{cursor:not-allowed}
 .reel::-webkit-scrollbar{display:none}
 .reel div{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden}
 .reel img{width:100%;height:100%;object-fit:contain}
-.tagline,.spin{position:absolute;z-index:3;background:#fff;color:#101217;border:1px solid #dcdde0;border-radius:999px;font-size:13px;font-weight:600}
+/* see-through, so the robot stays visible behind them */
+.tagline,.spin{position:absolute;z-index:3;background:rgba(255,255,255,.22);color:#101217;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .tagline{top:14px;left:14px;padding:4px 12px;border-color:transparent!important}
 .spin{bottom:14px;right:14px;min-height:44px;padding:0 18px}
-.spin:hover{border-color:#101217}
+.up-close .spin,.is3d .spin{background:rgba(255,255,255,.5)}
+.spin:hover{background:rgba(255,255,255,.6)}
 #viewer{position:absolute;inset:0;z-index:2;display:none}
 .is3d #viewer{display:block}
 .is3d .reel{visibility:hidden}
@@ -251,7 +253,7 @@ details>div{padding-bottom:20px;color:var(--mute);font-size:15px}
 .specs dt{color:var(--ink);font-weight:500}
 .specs dd{margin:0}
 @media(max-width:900px){.product{grid-template-columns:minmax(0,1fr)}.gallery{position:static}}
-@media(max-width:560px){.spin{bottom:10px;right:10px;padding:0 13px}.arrow{display:none}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}}
+@media(max-width:560px){.spin{bottom:8px;right:8px;min-height:32px;padding:0 11px;font-size:12px}.spin::after{content:"";position:absolute;inset:-8px}.arrow{display:none}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}}
 
 .size{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px clamp(24px,5vw,72px);align-items:center}
 .size strong{font:600 clamp(96px,19vw,248px)/.86 var(--display);letter-spacing:-.07em;margin-left:-.05em}

@@ -240,6 +240,7 @@ function markPhoto() {
   const on3d = $('stage').classList.contains('is3d');
   all('#thumbs .thumb').forEach((b, i) => !on3d && i === state.photo ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   $('shotName').textContent = on3d ? 'drag to turn' : PHOTOS[state.photo][1];
+  $('stage').classList.toggle('up-close', !on3d && PHOTOS[state.photo][0] === 'face');   // darker behind the button there
   $('spin').textContent = on3d ? 'back to photos' : 'spin it in 3D';
 }
 function goPhoto(i) {
