@@ -30,7 +30,7 @@ const EDITIONS = [
    sell:['built and tested by me','movement and expressions tuned','pairs with your phone or computer','ready to look around'],
    box:['LORE-1, built and tested','a charging cable','a quick start card for the app']}
 ];
-const SPECS = [['height','128mm'],['face','1.69″ color display behind a clear visor'],['controller','ESP32-S3, in the head'],['hearing','INMP441 microphone'],['voice','MAX98357A amp, 30×20mm speaker'],['movement','metal-gear head servo, two arm servos'],['drive','two N10 gearmotors, DRV8833 driver, TPU tracks'],['power','rechargeable LiPo with onboard charger'],['shell','23 printed parts, M2 screws'],['AI','whisper.cpp and llama.cpp, in the app']];
+const SPECS = [['height','123mm'],['face','1.69″ color display behind a clear visor'],['controller','ESP32-S3, in the head'],['hearing','INMP441 microphone'],['voice','MAX98357A amp, 30×20mm speaker'],['movement','metal-gear head servo, two arm servos'],['drive','two N10 gearmotors, DRV8833 driver, TPU tracks'],['power','rechargeable LiPo with onboard charger'],['shell','23 printed parts, M2 screws'],['AI','whisper.cpp and llama.cpp, in the app']];
 const PARTS = [['ESP32-S3','runs the body'],['1.69″ display','its face'],['microphone','it hears you'],['amp and speaker','its voice'],['head servo','turns to look at you'],['2 arm servos','for talking with its hands'],['2 gearmotors','take it places'],['battery and charger','no cord, so it can wander']];
 const PACKS = [
   // m: model size, also decides which group it's shown in. say: something it would say. alone: what it does when nobody's asking
@@ -404,7 +404,7 @@ all('form[data-send]').forEach(f => {
 });
 
 /* ---------- search ---------- */
-const INDEX = [['LORE-1','shop','robot desk companion buy price'],['build kit','shop','diy parts assemble','kit'],['assembled LORE-1','shop','finished ready built','assembled'],['free source files','shop','stl cad print download','files'],['specs and size','shop','height battery esp32 display servo 128mm'],['the companion app','app','phone computer android iphone whisper llama offline'],['privacy and memory','app','data cloud conversations local'],['personalities','personalities','packs characters voice'],...PACKS.map(p => [p.n + ', ' + p.role, 'personalities', (p.d || '') + ' ' + (p.alone || '')]),['about Lukas','about','maker story'],['questions and contact','support','faq help shipping returns order']];
+const INDEX = [['LORE-1','shop','robot desk companion buy price'],['build kit','shop','diy parts assemble','kit'],['assembled LORE-1','shop','finished ready built','assembled'],['free source files','shop','stl cad print download','files'],['specs and size','shop','height battery esp32 display servo 123mm'],['the companion app','app','phone computer android iphone whisper llama offline'],['privacy and memory','app','data cloud conversations local'],['personalities','personalities','packs characters voice'],...PACKS.map(p => [p.n + ', ' + p.role, 'personalities', (p.d || '') + ' ' + (p.alone || '')]),['about Lukas','about','maker story'],['questions and contact','support','faq help shipping returns order']];
 $('searchBtn').onclick = () => { $('search').showModal(); $('q').value = ''; $('results').innerHTML = '' };
 $('q').oninput = () => {
   const q = $('q').value.toLowerCase().trim();
