@@ -236,12 +236,20 @@ function renderProduct() {
   $('stickyBtn').textContent = files ? 'get the files' : 'add to cart'; $('stickyBtn').disabled = !ready;
   markPhoto();
 }
+// AR ("on my desk") is offered on every phone and tablet. decided once, so the switch never changes size while you use it
+const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const canDesk = apple || /android/i.test(navigator.userAgent);
+$('looks').classList.toggle('ar', canDesk); $('desk').inert = !canDesk;
+let atDesk = false;
 function markPhoto() {
   const on3d = $('stage').classList.contains('is3d');
   all('#thumbs .thumb').forEach((b, i) => !on3d && i === state.photo ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   $('shotName').textContent = on3d ? 'drag to turn' : PHOTOS[state.photo][1];
-  $('flat').setAttribute('aria-pressed', !on3d); $('spin').setAttribute('aria-pressed', on3d);
-  $('looks').style.setProperty('--at', on3d ? 1 : 0);
+  const L = $('looks');
+  // coming from the photos the highlight fades in where it belongs. between the two options it slides
+  if (!L.classList.contains('deep')) { const lens = L.firstChild; lens.style.transition = 'opacity .3s'; setTimeout(() => lens.style.transition = '', 350) }
+  $('spin').setAttribute('aria-pressed', on3d && !atDesk); $('desk').setAttribute('aria-pressed', atDesk);
+  L.style.setProperty('--at', atDesk ? 1 : 0); L.classList.toggle('deep', on3d); L.classList.toggle('opening', atDesk);
 }
 function goPhoto(i) {
   hide3d(); i = (i + PHOTOS.length) % PHOTOS.length;
@@ -271,25 +279,27 @@ new IntersectionObserver(([e]) => { footSeen = e.isIntersecting; updateSticky() 
 
 /* ---------- 3D (nothing loads until someone asks for it) ---------- */
 let viewer, viewerScript, wantsDesk = false;
-// AR ("on my desk") is offered on every phone and tablet. decided once, so the switch never changes size while you use it
-const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const canDesk = apple || /android/i.test(navigator.userAgent);
-function showDesk(yes) { $('desk').hidden = !yes; $('looks').style.setProperty('--n', yes ? 3 : 2) }
-showDesk(canDesk);
 async function toDesk() {
-  wantsDesk = false;
+  wantsDesk = false; setDesk(true);
   // the viewer works out AR support a moment after the model loads, so give it that moment
   const until = Date.now() + 1500;
   while (!viewer.canActivateAR && Date.now() < until) await new Promise(ok => setTimeout(ok, 100));
-  if (viewer.canActivateAR) viewer.activateAR();
-  else toast(apple ? 'this browser can’t do AR. try the page in safari' : 'this browser can’t do AR. try the page in chrome');
+  if (!atDesk) return;
+  // android only opens AR right after a tap. if loading took too long, ask for one more
+  if (viewer.canActivateAR && !apple && navigator.userActivation && !navigator.userActivation.isActive) { setDesk(false); toast('it’s ready. tap “on my desk” once more'); return }
+  if (viewer.canActivateAR) { viewer.activateAR(); deskTimer = setTimeout(() => setDesk(false), 6000) }
+  else { setDesk(false); toast(apple ? 'this browser can’t do AR. try the page in safari' : 'this browser can’t do AR. try the page in chrome') }
 }
+// "on my desk" stays selected while AR opens, and goes back to 3D once you return
+let deskTimer;
+function setDesk(on) { clearTimeout(deskTimer); if (atDesk !== on) { atDesk = on; markPhoto() } }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && atDesk && !wantsDesk) setDesk(false) });
 function show3d() {
   $('stage').classList.add('is3d'); markPhoto();
   if (viewer) return;
   $('viewer').innerHTML = '<div class="loading">waking it up…</div>';
   // a beat first, so the switch finishes sliding before the phone gets busy loading
-  viewerScript ||= new Promise(ok => setTimeout(ok, calm ? 0 : 400)).then(() => new Promise((ok, bad) => {
+  viewerScript ||= new Promise(ok => setTimeout(ok, calm ? 0 : 500)).then(() => new Promise((ok, bad) => {
     const s = document.createElement('script'); s.type = 'module';
     s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
     s.onload = ok; s.onerror = bad; document.head.append(s);
@@ -304,11 +314,12 @@ function show3d() {
     const note = $('viewer').firstChild;
     viewer.addEventListener('progress', e => { note.textContent = `waking it up… ${Math.round(e.detail.totalProgress * 100)}%` });
     viewer.addEventListener('load', () => { note.remove(); tint3d(); $('stage').classList.add('ready'); if (wantsDesk) toDesk() });
+    viewer.addEventListener('ar-status', e => { if (/started/.test(e.detail.status)) clearTimeout(deskTimer); else if (/not-presenting|failed/.test(e.detail.status)) setDesk(false) });
     viewer.addEventListener('error', () => { note.textContent = 'the 3D model didn’t load. the photos are still good.'; $('viewer').prepend(note) });
     $('viewer').append(viewer);
   }).catch(() => { viewerScript = null; $('viewer').innerHTML = '<div class="loading">the 3D viewer didn’t load. check your connection and try again.</div>' });
 }
-function hide3d() { wantsDesk = false; if ($('stage').classList.contains('is3d')) { $('stage').classList.remove('is3d'); markPhoto() } }
+function hide3d() { wantsDesk = false; setDesk(false); if ($('stage').classList.contains('is3d')) { $('stage').classList.remove('is3d'); markPhoto() } }
 function tint3d() {
   if (!viewer || !viewer.model) return;
   const c = color(), paint = (name, lin, metal, rough) => {
@@ -318,9 +329,10 @@ function tint3d() {
   paint('LORE white', c.lin, c.metal, c.rough);
   if (c.tub) paint('LORE tub', c.lin, c.metal, c.rough); else paint('LORE tub', [.03, .033, .039], 0, .5);
 }
-$('desk').onclick = () => { if ($('stage').classList.contains('ready')) return toDesk(); wantsDesk = true; show3d() };
-$('flat').onclick = hide3d;
-$('spin').onclick = show3d;
+$('desk').onclick = () => { if ($('stage').classList.contains('ready')) return toDesk(); wantsDesk = true; setDesk(true); show3d() };
+
+// tap once to look around, tap again (or tap any photo) to go back
+$('spin').onclick = () => { if ($('stage').classList.contains('is3d') && !atDesk) return hide3d(); wantsDesk = false; setDesk(false); show3d() };
 
 /* ---------- personalities ---------- */
 function renderPacks() {
