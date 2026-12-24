@@ -2,946 +2,333 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LORE-1 store</title>
-<meta name="claude:search" content="A storefront for LORE-1, a 128mm desktop companion robot on tank tracks that runs its AI on your own phone or computer. Visitors pick an edition and one of six shell colours, spin the real 3D model or place it on their desk in AR, see what's inside, buy personality packs and go through a Shopify-style cart and checkout. Clean white shop with studio renders and a cobalt accent.">
-<meta name="description" content="LORE-1 is a 128mm desktop companion robot on tank tracks. its AI runs on your own phone or computer. free source files, build kit or assembled.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="white-front.webp" type="image/webp">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#101217,#eef0f4);--mute:light-dark(#5a606d,#9aa1ae);--line:light-dark(#e5e6ea,#262a33);--card:light-dark(#f6f6f7,#171a20);--studio:light-dark(#f1f1ef,#1a1d23);--acc:light-dark(#2342ff,#7a90ff);--ok:light-dark(#127a4a,#5fd39a);--err:light-dark(#c62828,#ff8a80);--d:'Sora',system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--d);line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:600}
-h1{font-size:clamp(34px,5.4vw,60px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
-p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;font-size:15px;transition:transform .15s}
-.btn:active{transform:scale(.98)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn[disabled]{opacity:.5;cursor:default}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.view{display:none}.view.on{display:block}
-[hidden]{display:none!important}
-.sec{padding:clamp(48px,8vw,104px) 0}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}.sh p{color:var(--mute);max-width:36em;margin-top:12px}
-.colors{background:var(--card)}.sub2{font-size:14px;color:var(--mute)}
-html{scroll-padding-top:80px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LORE-1, a small robot with a mind of its own</title>
+<meta name="description" content="LORE-1 is a small desktop robot with a mind of its own. it moves around, thinks for itself, and learns more the longer you have it.">
+<meta name="theme-color" content="#101217">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LORE-1, a small robot with a mind of its own">
+<meta property="og:description" content="it moves around, thinks for itself, and learns more the longer you have it. handmade in small batches.">
+<meta property="og:url" content="https://lukasb821.github.io/lore1-store/">
+<meta property="og:image" content="https://lukasb821.github.io/lore1-store/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>/* pick the page before the first paint, so there's no flash of the home page */
+(function(){var h=location.hash.slice(1);if(h=='how')h='app';document.documentElement.dataset.v=/^(home|shop|personalities|app|about|support|checkout)$/.test(h)?h:'home'})()</script>
+<script src="app.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main" id="skip">skip to the robot</a>
+<div class="bar">handmade in small batches</div>
 
-<style>
-.bar{background:#101217;color:#eef0f4;font-size:13px;text-align:center;padding:9px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .sm{display:none}@media(max-width:640px){.bar .lg{display:none}.bar .sm{display:inline}}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:24px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font:700 19px var(--d);text-decoration:none;letter-spacing:-.02em}
-.face{width:32px;height:32px;border-radius:9px;background:#111318;display:grid;place-items:center;flex:none}.face svg{width:22px}
-nav.main{display:flex;gap:4px;margin-inline:auto}
-nav.main a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;color:var(--mute)}
-nav.main a:hover,nav.main a.on{color:var(--ink)}nav.main a.on{background:var(--card)}
-.ic{display:flex;gap:4px;margin-left:auto}
-.ib{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;position:relative}
-.ib:hover{background:var(--card)}.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
-.cnt{position:absolute;top:5px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}.cnt:empty{display:none}
-#menuBtn{display:none}
-@media(max-width:900px){nav.main{display:none}#menuBtn{display:grid}nav.main.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px}nav.main.open a{padding:14px 12px;font-size:17px}}
-body.co .bar,body.co nav.main,body.co #searchBtn,body.co #menuBtn{display:none}
-</style>
-<div class="bar"><span class="lg">built by hand in small batches · the AI runs on your own phone or computer · source files are free</span><span class="sm">handmade in small batches · AI runs on your devices</span></div>
-<header>
- <div class="wrap hd">
-  <button class="ib" id="menuBtn" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="logo" href="#home"><span class="face"><svg viewBox="0 0 22 14"><rect x="3" y="2" width="5" height="6" rx="2.5" fill="#6fe6f2"/><rect x="14" y="2" width="5" height="6" rx="2.5" fill="#6fe6f2"/><path d="M8 11q3 2 6 0" stroke="#6fe6f2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span>LORE-1</a>
-  <nav class="main" id="nav"><a href="#home">home</a><a href="#shop">shop</a><a href="#personalities">personalities</a><a href="#app">companion app</a><a href="#about">about</a><a href="#support">support</a></nav>
-  <div class="ic">
-   <button class="ib" aria-label="search" id="searchBtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-   <button class="ib" aria-label="cart" id="cartBtn"><svg viewBox="0 0 24 24"><path d="M3 4h2.4l2.2 11h10.6l2-8H6.3"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="cnt" id="cnt"></span></button>
+<header class="top"><div class="wrap">
+  <button class="icon" id="menuBtn" aria-label="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  <a class="logo" href="#home"><img src="icon.png" alt="" width="34" height="34">LORE-1</a>
+  <nav class="nav" id="nav" aria-label="main">
+    <a href="#shop">shop</a><a href="#personalities">personalities</a><a href="#app">the app</a><a href="#about">about</a><a href="#support">support</a>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="searchBtn" aria-label="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+    <button class="icon" id="cartBtn" aria-label="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="count" id="count"></span></button>
   </div>
- </div>
-</header>
+</div></header>
 
-<main>
-<!-- HOME -->
-<section class="view" id="v-home">
-<style>
-.hero{background:radial-gradient(120% 90% at 70% 40%,#fbfbfa 0,#efefec 60%,#e7e7e3 100%);color:#101217;overflow:hidden}
-.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px;min-height:min(80vh,720px);padding-block:32px}
-.hero p.lead{font-size:18px;color:#4c525e;margin:20px 0 28px;max-width:30em}
-.hero .btn{background:#101217;color:#fff;border-color:#101217}.hero .btn.ghost{background:#fff;color:#101217;border-color:#d9dadd}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #dedfe2;color:#2a2e36}
-.heroimg{display:flex;flex-direction:column;align-items:center;gap:12px}
-.heroimg .pic{position:relative;width:100%;max-width:560px;aspect-ratio:9/10}
-.heroimg .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
-.swatches{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;padding:3px;background:none}
-.sw span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
-.sw.on{border-color:var(--ink)}.hero .sw.on{border-color:#101217}
-.heroimg .swatches{background:#fff;padding:6px 10px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
-.swl{font-size:13px;color:#4c525e;padding:0 6px 0 4px;white-space:nowrap}
-@media(max-width:820px){.hg{grid-template-columns:1fr;gap:16px;padding-block:8px 32px;min-height:0}.heroimg{order:-1}.heroimg .pic{max-width:300px}.heroimg .sw{width:30px;height:30px}.hero h1{font-size:clamp(30px,8.4vw,40px)}.hero p.lead{font-size:16px;margin:14px 0 20px}.hcta .btn{flex:1;padding:0 12px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:20px -16px 0;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
-</style>
-<div class="hero"><div class="wrap hg">
- <div>
-  <h1>a small companion that thinks on your own machine.</h1>
-  <p class="lead">LORE-1 is a 128mm desktop robot with a face, a voice and tank tracks. it rolls around your desk, listens, talks and keeps you company, and every word of its thinking stays on your own phone or computer.</p>
-  <div class="hcta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#shop">shop LORE-1</a><a class="btn ghost" href="#shop" data-go3d="1">see it in 3D</a></div>
-  <div class="chips"><span class="chip">128mm tall</span><span class="chip">tank tracks</span><span class="chip">local speech + language model</span><span class="chip">no cloud account</span><span class="chip">free source files</span></div>
- </div>
- <div class="heroimg">
-  <div class="pic"><img id="heroImg" src="white-front.webp" alt="LORE-1 in arctic white, three-quarter view" width="900" height="1000" fetchpriority="high"></div>
-  <div class="swatches" id="heroSw"></div>
- </div>
-</div></div>
+<main id="main" tabindex="-1">
+<noscript><p class="wrap" style="padding-block:24px">this store needs javascript to run. so does the robot, in a way.</p></noscript>
 
-<style>
-.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.vals div{padding:28px 24px;border-right:1px solid var(--line)}.vals div:last-child{border-right:0}
-.vals b{display:block;font:600 16px var(--d);margin-bottom:4px}.vals p{font-size:14.5px;color:var(--mute)}
-@media(max-width:820px){.vals{grid-template-columns:repeat(2,minmax(0,1fr))}.vals div:nth-child(2){border-right:0}.vals div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:480px){.vals{padding:0}.vals div{padding:20px 16px}.vals p{font-size:13.5px}}
-</style>
-<div class="wrap vals">
- <div><b>private by design</b><p>speech and replies are handled by whisper.cpp and llama.cpp on your own phone or computer.</p></div>
- <div><b>a real presence</b><p>a 1.69″ face, a turning head, two arms, and tank tracks to get around the desk.</p></div>
- <div><b>made by hand</b><p>every shell is printed, finished and assembled in small batches.</p></div>
- <div><b>yours to tinker</b><p>free, open shell files. print a new body, remix it, swap colours.</p></div>
-</div>
-
-<style>
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tier{position:relative;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
-.tier.pop{border:2px solid var(--acc)}
-.tier .tag{position:absolute;top:26px;right:24px;font-size:12px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);padding:4px 10px;border-radius:999px}
-.tier .pr{font:600 40px var(--d);letter-spacing:-.03em}
-.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--mute);flex:1}
-.tier li{padding-left:24px;position:relative}
-.tier li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
-@media(max-width:900px){.tiers{grid-template-columns:1fr}.tier{padding:22px}.tier .pr{font-size:34px}}
-</style>
-<div class="sec"><div class="wrap">
- <div class="sh"><div><h2>pick how you want to build it</h2><p>the same robot three ways: print it yourself for free, assemble it from a kit, or have it arrive ready to say hello.</p></div></div>
- <div class="tiers" id="tiers"></div>
-</div></div>
-
-<style>
-.moves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.moves .ph{background:var(--studio);border-radius:24px;display:grid;place-items:center;padding:12px}
-.moves .ph img{max-height:440px;width:auto}
-.moves p.mute{color:var(--mute);margin-top:14px;font-size:17px}
-.moves ul{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:12px}
-.moves li{padding:14px 16px;border-radius:14px;background:var(--card);font-size:15px;color:var(--mute)}
-.moves li b{color:var(--ink);font-weight:600}
-@media(max-width:820px){.moves{grid-template-columns:1fr}.moves .ph img{max-height:300px}}
-</style>
-<div class="sec colors"><div class="wrap moves">
- <div class="ph"><img src="white-low.webp" alt="LORE-1 from a low angle, showing its tracked base" width="900" height="1000" loading="lazy"></div>
- <div>
-  <h2>it rolls, and it learns where to go</h2>
-  <p class="mute">LORE-1 drives on two tank tracks, so the whole robot moves: it turns in place, rolls across your desk and comes over to say hello. the longer you have it, the better it knows its surroundings and the more it does on its own.</p>
-  <ul>
-   <li><b>learns its desk.</b> works out a path around your keyboard and mug.</li>
-   <li><b>keeps a routine.</b> rolls out to say good morning and heads back to its corner at night.</li>
-   <li><b>picks up habits.</b> repeats the things that make you laugh, and nudges you when you've sat too long.</li>
-  </ul>
-  <a class="btn ghost" href="#app">how it learns</a>
- </div>
-</div></div>
-
-<style>
-.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cc{border:0;padding:0;background:none;text-align:left}
-.cc .ph{background:var(--studio);border-radius:18px;overflow:hidden;aspect-ratio:1/1.05;display:grid;place-items:center;transition:transform .3s}
-.cc:hover .ph{transform:translateY(-4px)}.cc img{width:96%}
-.cc b{display:block;margin-top:12px;font:600 16px var(--d)}.cc span{font-size:14px;color:var(--mute)}
-@media(max-width:820px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-</style>
-<div class="sec"><div class="wrap">
- <div class="sh"><div><h2>six shells, one personality</h2><p>every kit and assembled unit ships in the colour you choose. if you print the free files, use any filament you like.</p></div><a class="btn ghost" href="#shop">see the product</a></div>
- <div class="cg" id="colorGrid"></div>
-</div></div>
-
-<style>
-.inside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.inside .ph{background:var(--studio);border-radius:24px;display:grid;place-items:center;padding:12px}
-.inside .ph img{max-height:460px;width:auto}
-.parts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.parts li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
-.parts b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
-@media(max-width:820px){.inside{grid-template-columns:1fr}.inside .ph img{max-height:320px}}
-@media(max-width:420px){.parts{grid-template-columns:1fr}}
-</style>
-<div class="sec colors"><div class="wrap inside">
- <div>
-  <h2>what's inside</h2>
-  <p class="sub2" style="font-size:17px;margin-top:14px">the shell comes off to show a compact stack of parts. every one of them is in the build kit, and listed in the free files if you'd rather source your own.</p>
-  <ul class="parts" id="parts"></ul>
- </div>
- <div class="ph"><img src="inside.webp" alt="LORE-1 with its shell removed, showing the internal parts" width="900" height="1000" loading="lazy"></div>
-</div></div>
-
-<style>
-.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.maker blockquote{margin:0;font:500 clamp(24px,3vw,34px)/1.25 var(--d);letter-spacing:-.02em}
-.maker .who{margin-top:20px;color:var(--mute);font-size:15px}
-.mk-ph{background:var(--studio);border-radius:24px;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:12px;overflow:hidden}
-@media(max-width:820px){.maker{grid-template-columns:1fr}}
-</style>
-<div class="sec"><div class="wrap maker">
- <div class="mk-ph"><img src="black-side.webp" alt="LORE-1 in obsidian" width="900" height="1000" loading="lazy"><img src="gold-front.webp" alt="LORE-1 in gold" width="900" height="1000" loading="lazy"></div>
- <div>
-  <blockquote>“it started as a passion project, something i wanted for myself. maybe you'd want one too.”</blockquote>
-  <p class="who">Lukas, designer and builder of LORE-1</p>
-  <div style="margin-top:28px"><a class="btn ghost" href="#about">read the story</a></div>
- </div>
-</div></div>
-
-<style>
-.news{background:#101217;color:#eef0f4}
-.nw{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.nw p{color:#a3a9b5;margin-top:10px;max-width:32em}
-form.sub{display:flex;gap:8px;flex:1;max-width:460px;min-width:260px}
-form.sub input{flex:1;min-height:50px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;padding:0 20px;font-size:16px}
-form.sub input::placeholder{color:#7d8492}
-.news .btn{background:#fff;color:#101217;border-color:#fff}.news .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
-</style>
-<div class="sec news"><div class="wrap nw">
- <div><h2>hear when the next batch opens</h2><p>one short email per batch. build notes, new personalities and when units are ready to ship.</p></div>
- <form class="sub" data-sub><input id="email1" type="email" required placeholder="you@example.com" aria-label="email address" autocomplete="email"><button class="btn" type="submit">notify me</button></form>
-</div></div>
-</section>
-
-<!-- PRODUCT -->
-<section class="view" id="v-shop">
-<style>
-.crumb{font-size:14px;color:var(--mute);padding:20px 0}.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
-.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-bottom:64px}
-.gal{position:sticky;top:88px;align-self:start}
-.stage{position:relative;border-radius:22px;background:var(--studio);aspect-ratio:1/1;overflow:hidden}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:center;height:100%}
-.slide img{width:auto;height:100%;max-width:100%;object-fit:contain}
-.vlabel{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;background:#fff;color:#101217;padding:5px 10px;border-radius:999px;border:1px solid #e2e3e6;z-index:2}
-#mvBox{position:absolute;inset:0;display:none;z-index:1;background:var(--studio)}
-.stage.is3d .track{visibility:hidden}
-#mvBox.on{display:block}
-#mvBox model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent}
-.mvload{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--mute)}
-.arbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#101217;color:#fff;font-weight:600;font-size:14px}
-.hint3d{position:absolute;bottom:16px;right:16px;font-size:12px;color:#5a606d;background:rgba(255,255,255,.8);padding:4px 10px;border-radius:999px}
-.gnav{display:flex;align-items:center;gap:10px;margin-top:12px}
-.thumbs{display:flex;gap:10px;flex:1;overflow-x:auto;scrollbar-width:none}
-.th{flex:none;width:72px;height:72px;border-radius:12px;background:var(--studio);border:2px solid transparent;padding:2px;display:grid;place-items:center;font:600 13px var(--d)}
-.th.on{border-color:var(--ink)}.th img{width:100%;height:100%;object-fit:contain}
-.th.t3d{background:#101217;color:#fff}
-.arr{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:18px;flex:none}
-.pi h1{font-size:clamp(30px,3.6vw,44px)}
-.price{font:600 30px var(--d);margin:14px 0 4px;letter-spacing:-.02em}
-.stock{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-top:16px;padding:6px 12px;border-radius:999px;background:var(--card)}
-.stock i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.opt{margin-top:26px}.opt .lab{font-size:14px;margin-bottom:10px;color:var(--mute)}.opt .lab b{color:var(--ink);font-weight:600}
-.eds{display:grid;gap:10px}
-.ed{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:60px}
-.ed b{display:block;font-weight:600}.ed small{display:block;color:var(--mute);font-size:13.5px}.ed .p{font-weight:600;white-space:nowrap}
-.ed.on{border:2px solid var(--ink);padding:13px 15px}
-.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:52px;flex:none}
-.qty button{width:44px;height:50px;border:0;background:none;font-size:20px}
-.qty input{width:32px;text-align:center;border:0;background:none;font-weight:600;font-size:16px}
-.buy{display:flex;gap:10px;margin-top:12px}.buy .btn{flex:1;min-height:54px}
-.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px;font-size:13px;color:var(--mute);text-align:center}
-.perks div{padding:12px 6px;border-radius:12px;background:var(--card)}
-details{border-bottom:1px solid var(--line)}
-.acc1{margin-top:28px;border-top:1px solid var(--line)}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;cursor:pointer;font-weight:600}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:22px;font-weight:400;color:var(--mute)}details[open] summary::after{content:"−"}
-details .bd{padding-bottom:20px;color:var(--mute);font-size:15px}details ul{margin:0;padding-left:18px;display:grid;gap:6px}
-@media(max-width:900px){.pd{grid-template-columns:1fr}.gal{position:static}}
-</style>
-<div class="wrap">
- <div class="crumb"><a href="#home">home</a> / <a href="#shop">robots</a> / LORE-1</div>
- <div class="pd">
-  <div class="gal">
-   <div class="stage" id="stage">
-    <div class="track" id="track"></div>
-    <div id="mvBox"></div>
-    <span class="vlabel" id="vlabel">front view</span>
-   </div>
-   <div class="gnav"><button class="arr" id="prev" aria-label="previous image">←</button><div class="thumbs" id="thumbs"></div><button class="arr" id="next" aria-label="next image">→</button></div>
-  </div>
-  <div class="pi">
-   <h1>LORE-1 desktop companion</h1>
-   <div class="price" id="price"></div>
-   <div class="sub2" id="priceSub"></div>
-   <div class="stock"><i></i><span id="stockTxt"></span></div>
-   <div class="opt"><div class="lab">edition: <b id="edName"></b></div><div class="eds" id="eds"></div></div>
-   <div class="opt" id="colorOpt"><div class="lab">shell colour: <b id="colName"></b></div><div class="swatches" id="pSw"></div></div>
-   <div class="opt"><div class="lab">quantity</div>
-    <div class="buy" style="margin-top:0"><div class="qty"><button id="qm" aria-label="decrease">−</button><input id="qty" value="1" inputmode="numeric" aria-label="quantity"><button id="qp" aria-label="increase">+</button></div><button class="btn" id="addBtn">add to cart</button></div>
-    <div class="buy"><button class="btn acc" id="buyNow">buy it now</button></div>
-   </div>
-   <div class="perks"><div>drives on tank tracks</div><div>works offline after setup</div><div>free, open shell files</div></div>
-   <div class="acc1">
-    <details open><summary>what's in the box</summary><div class="bd" id="box"></div></details>
-    <details><summary>specs</summary><div class="bd"><ul id="specs"></ul></div></details>
-    <details><summary>how the local AI works</summary><div class="bd">LORE-1 sends your voice to the companion app on your phone or computer. whisper.cpp turns it into text, llama.cpp writes the reply, and LORE-1 speaks it back with its face, arms and tracks. nothing goes to a cloud service and there's no account to create. <a href="#app">more about the companion app</a></div></details>
-    <details><summary>shipping and returns</summary><div class="bd">units are built in batches and ship when each batch is finished. shipping regions, rates and the returns policy are shown before you pay.</div></details>
-   </div>
-  </div>
- </div>
-</div>
-
-<style>
-.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.sg div{background:var(--bg);padding:24px}
-.sg b{display:block;font:600 28px var(--d);letter-spacing:-.02em}.sg span{font-size:14px;color:var(--mute)}
-@media(max-width:820px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.sg div{padding:18px}.sg b{font-size:24px}}
-.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;margin-top:48px}
-.prof .ph{background:var(--bg);border-radius:24px;display:grid;place-items:center;padding:12px;border:1px solid var(--line)}
-.prof .ph img{max-height:420px;width:auto}
-@media(max-width:820px){.prof{grid-template-columns:1fr}.prof .ph img{max-height:300px}}
-</style>
-<div class="sec colors"><div class="wrap">
- <div class="sh"><div><h2>small enough for a monitor stand</h2><p>about the height of a coffee mug, on two tracks, so it can roll to the edge of your desk to say hello.</p></div></div>
- <div class="sg">
-  <div><b>128mm</b><span>tall, head to tracks</span></div>
-  <div><b>1.69″</b><span>face display</span></div>
-  <div><b>3 servos</b><span>head turn plus two arms</span></div>
-  <div><b>2 motors</b><span>driving TPU tank tracks</span></div>
- </div>
- <div class="prof">
-  <div class="ph"><img src="white-profile.webp" alt="LORE-1 side profile" width="900" height="1000" loading="lazy"></div>
-  <div><h3 style="font-size:24px">designed in one piece, built from 27</h3><p class="sub2" style="font-size:16px;margin-top:12px">the shell splits into front and rear halves for the head and body, with separate arms, a tracked base and a clear visor over the face. everything screws together with M2 screws, so any part can be reprinted and swapped.</p><div style="margin-top:22px"><button class="btn ghost" data-go3d="1">spin it in 3D</button></div></div>
- </div>
-</div></div>
-
-<style>
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
-.sticky.on{transform:none}
-.sticky .wrap{display:flex;align-items:center;gap:14px}
-.sticky .im{width:48px;height:48px;border-radius:10px;background:var(--studio);flex:none}.sticky .im img{width:100%;height:100%;object-fit:contain}
-.sticky .t{flex:1;line-height:1.3}.sticky .t b{display:block;font-size:15px}.sticky .t span{font-size:13px;color:var(--mute)}
-</style>
-<div class="sticky" id="sticky" aria-hidden="true"><div class="wrap"><div class="im"><img id="stImg" src="white-front.webp" alt=""></div><div class="t"><b>LORE-1</b><span id="stTxt"></span></div><button class="btn" id="stAdd">add to cart</button></div></div>
-</section>
-
-<!-- APP -->
-<section class="view" id="v-app">
-<style>
-.note{margin-top:22px;font-size:13.5px;color:#5a606d;max-width:34em;border-left:2px solid #c9cbd0;padding-left:12px}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.feat div{border:1px solid var(--line);border-radius:20px;padding:24px}
-.feat h3{margin-bottom:8px}.feat p{font-size:15px;color:var(--mute)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.two .bx{border-radius:20px;background:var(--bg);border:1px solid var(--line);padding:28px}
-.two h3{font-size:22px;margin-bottom:12px}
-.two p{color:var(--mute);font-size:15.5px}.two p+p{margin-top:10px}
-.two ul{margin:14px 0 0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:6px}
-.two strong{color:var(--ink);font-weight:600}
-.small{font-size:13.5px;color:var(--mute);margin-top:18px;max-width:52em}
-ol.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
-ol.flow li{counter-increment:f;border-radius:18px;background:var(--bg);border:1px solid var(--line);padding:20px}
-ol.flow li::before{content:counter(f);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--d);background:var(--acc);color:#fff;margin-bottom:16px}
-ol.flow .w{font-size:12.5px;font-weight:600;color:var(--acc);margin-bottom:6px}
-ol.flow h3{font-size:17px;margin-bottom:6px}ol.flow p{font-size:14px;color:var(--mute)}
-.ex{margin-top:18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);padding:20px;font-size:15px;color:var(--mute)}
-.ex b{color:var(--ink)}
-.learn{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
-.learn .ph{background:var(--studio);border-radius:24px;display:grid;place-items:center;padding:20px}
-.learn .ph img{max-height:380px;width:auto}
-.learn p.mute{color:var(--mute);margin-top:14px;font-size:17px}
-.lg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
-.lg2 div{border-radius:16px;background:var(--card);padding:18px}
-.lg2 b{display:block;font:600 16px var(--d);margin-bottom:4px}.lg2 span{font-size:14.5px;color:var(--mute)}
-.wr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
-.wr:first-child{border-top:1px solid var(--line)}
-.wr b{font:600 17px var(--d)}.wr span{color:var(--mute)}.wr strong{color:var(--ink);font-weight:600}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.split .bx{border:1px solid var(--line);border-radius:20px;padding:24px}
-.split h3{margin-bottom:12px}
-.split ul{margin:0;padding-left:18px;color:var(--mute);display:grid;gap:7px;font-size:15px}
-.setup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:su}
-.setup div{counter-increment:su;padding-top:18px;border-top:2px solid var(--ink)}
-.setup div::before{content:counter(su);font:600 36px var(--d);letter-spacing:-.03em;color:var(--acc);display:block;margin-bottom:10px}
-.setup h3{margin-bottom:6px}.setup p{font-size:15px;color:var(--mute)}
-.qa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
-.qa dl{margin:0}.qa dt{font-weight:600;padding-top:18px;border-top:1px solid var(--line)}
-.qa dd{margin:6px 0 18px;color:var(--mute);font-size:15px}
-@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}ol.flow{grid-template-columns:1fr}ol.flow li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;padding:16px}ol.flow li::before{grid-row:span 3;margin:0}}
-@media(max-width:820px){.two,.learn,.split,.qa{grid-template-columns:1fr}.learn .ph img{max-height:260px}.setup{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
-@media(max-width:560px){.feat{grid-template-columns:1fr;gap:10px}.feat div,.two .bx{padding:20px}.lg2{grid-template-columns:1fr}}
-</style>
-<div class="hero">
- <div class="wrap hg">
-  <div>
-   <h1>the companion app</h1>
-   <p class="lead">the app is where LORE-1 does its thinking. it runs on your phone or your computer, handles the listening, the replies and the remembering, and keeps all of it on your own device.</p>
-   <div class="hcta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#shop">shop LORE-1</a><a class="btn ghost" href="#personalities">personalities</a></div>
-   <p class="note">the app is being built alongside LORE-1. this page describes how it's designed to work, and details may change before the first batch ships.</p>
-  </div>
-  <div class="heroimg"><div class="pic"><img src="black-front.webp" alt="LORE-1 in obsidian, three-quarter view" width="900" height="1000"></div></div>
- </div>
-</div>
-
-<div class="sec"><div class="wrap">
- <div class="sh"><div><h2>what the app does</h2><p>LORE-1 is the body: face, voice, arms, and tank tracks to get around. the app is the brain, and the robot needs it running to listen and talk.</p></div></div>
- <div class="feat">
-  <div><h3>connects to LORE-1</h3><p>pairs with your robot and stays connected while the app is running.</p></div>
-  <div><h3>listens locally</h3><p>whisper.cpp turns what you say into text, on your own device.</p></div>
-  <div><h3>thinks locally</h3><p>llama.cpp writes each reply in the voice of the active personality.</p></div>
-  <div><h3>moves the body</h3><p>replies carry cues for the face, neck, arms and tracks, so LORE-1 reacts with its whole body and can roll around while it talks.</p></div>
-  <div><h3>remembers you</h3><p>keeps notes about you, your routines and your desk, stored on your device and yours to read or delete.</p></div>
-  <div><h3>swaps personalities</h3><p>switch characters, or add $15 personality packs as they come out.</p></div>
- </div>
-</div></div>
-
-<div class="sec colors"><div class="wrap">
- <div class="sh"><div><h2>your phone or your computer</h2><p>LORE-1's brain is small enough to fit in your pocket. pick whichever device you'd rather leave it running on.</p></div></div>
- <div class="two">
-  <div class="bx"><h3>on a phone</h3><p>recent phones can run small speech and language models at a comfortable talking speed, so a phone can be LORE-1's whole brain. no computer needed.</p><ul><li><strong>android:</strong> the app can keep listening in the background, with a notification showing while it runs.</li><li><strong>iPhone:</strong> works best with the app open. iOS limits how much heavy work apps can do in the background, so replies are slower when the app isn't on screen.</li></ul></div>
-  <div class="bx"><h3>on a computer</h3><p>a laptop or desktop has more memory and power, so it can run larger models with longer, more detailed replies. a good choice if your computer is already on at your desk all day.</p><ul><li>runs in the background while you work</li><li>room for bigger personality models</li><li>the robot connects the same way as with a phone</li></ul></div>
- </div>
- <p class="small">exact phone and computer requirements will be listed here before the first batch ships. a larger model needs more memory, and battery life on a phone depends on how much you talk.</p>
-</div></div>
-
-<div class="sec"><div class="wrap">
- <div class="sh"><div><h2>how a reply works</h2><p>every answer takes the same short trip from LORE-1 to the app and back.</p></div></div>
- <ol class="flow">
-  <li><div><div class="w">on LORE-1</div><h3>you say its name</h3><p>the microphone hears you and sends the audio to the app.</p></div></li>
-  <li><div><div class="w">in the app</div><h3>it listens</h3><p>whisper.cpp turns the audio into text.</p></div></li>
-  <li><div><div class="w">in the app</div><h3>it thinks</h3><p>llama.cpp writes a reply using the personality and what it remembers.</p></div></li>
-  <li><div><div class="w">in the app</div><h3>it finds its voice</h3><p>the reply becomes speech, plus cues for how to move.</p></div></li>
-  <li><div><div class="w">on LORE-1</div><h3>it answers</h3><p>the voice plays from the head while the face, arms and tracks move with it.</p></div></li>
- </ol>
- <div class="ex">for example: you say <b>"lore, are you awake?"</b> and it answers <b>"i am now."</b> while its face goes from sleepy to happy, its head lifts, and it rolls out from its corner to see you.</div>
-</div></div>
-
-<div class="sec colors"><div class="wrap learn">
- <div class="ph"><img src="gray-side.webp" alt="LORE-1 in graphite, three-quarter view" loading="lazy"></div>
- <div>
-  <h2>it learns, and it gets around</h2>
-  <p class="mute">LORE-1 drives on two tank tracks, so it can turn in place and roll across your desk. the longer you have it, the more it learns about its surroundings and about you, and the more it does on its own.</p>
-  <div class="lg2">
-   <div><b>learns its desk</b><span>finds the edges, works out where your keyboard, mug and monitor are, and picks its own path around them.</span></div>
-   <div><b>has a spot</b><span>settles on a favourite corner and rolls back to it when it's done talking.</span></div>
-   <div><b>picks up your routine</b><span>rolls out to say good morning when your day starts, stays quiet during focus time, says goodnight at the end.</span></div>
-   <div><b>learns what lands</b><span>if you laugh when it does a little spin, it'll do it more. if you sigh, it'll take the hint.</span></div>
-   <div><b>keeps you moving</b><span>after a long stretch at the desk, it rolls over and nudges you to take a break.</span></div>
-   <div><b>remembers the small stuff</b><span>your name for it, how short you like answers, the print that failed at midnight.</span></div>
-  </div>
-  <p class="small">this is what LORE-1 is designed to grow into. how much of it each robot does from day one will be clear before the first batch ships.</p>
- </div>
-</div></div>
-
-<div class="sec"><div class="wrap">
- <div class="sh"><div><h2>where your stuff lives</h2><p>short answer: on your own phone or computer.</p></div></div>
- <div>
-  <div class="wr"><b>your voice</b><span><strong>processed in the app, on your device.</strong> the robot sends audio to the app and nowhere else.</span></div>
-  <div class="wr"><b>conversations</b><span><strong>stored on your device</strong>, in the app.</span></div>
-  <div class="wr"><b>memories and learned habits</b><span><strong>stored on your device.</strong> you can read every note and delete any of them.</span></div>
-  <div class="wr"><b>cloud services</b><span><strong>none.</strong> no account, nothing to sign in to.</span></div>
-  <div class="wr"><b>the internet</b><span><strong>only for downloads:</strong> the app, its models, updates and new personalities. conversations work offline.</span></div>
- </div>
-</div></div>
-
-<div class="sec colors"><div class="wrap">
- <div class="sh"><div><h2>the robot is the body. the app is the brain.</h2><p>splitting the work this way keeps LORE-1 small, quiet and light enough to drive around, and keeps your conversations at home.</p></div></div>
- <div class="split">
-  <div class="bx"><h3>inside the robot</h3><ul id="inside"></ul></div>
-  <div class="bx"><h3>in the app, on your phone or computer</h3><ul><li>whisper.cpp for speech to text</li><li>llama.cpp for replies and personality</li><li>a local voice for speaking</li><li>movement cues for the face, arms and tracks</li><li>your conversations, memories and learned habits</li></ul></div>
- </div>
-</div></div>
-
-<div class="sec"><div class="wrap">
- <div class="sh"><div><h2>setting it up</h2><p>about as involved as pairing headphones, with more eye contact.</p></div></div>
- <div class="setup">
-  <div><h3>get the app</h3><p>install it on your phone or computer and download its speech and language models.</p></div>
-  <div><h3>wake LORE-1</h3><p>charge it and switch it on. the face lights up when it's ready.</p></div>
-  <div><h3>pair them</h3><p>the app finds LORE-1 and connects to it.</p></div>
-  <div><h3>say hello</h3><p>pick a personality, set it on your desk and start talking.</p></div>
- </div>
-</div></div>
-
-<div class="sec colors"><div class="wrap qa">
- <h2>app questions</h2>
- <dl>
-  <dt>can the app run on my phone?</dt><dd>that's the plan. recent phones can run the small speech and language models LORE-1 uses. on android it can keep running in the background. on iPhone it works best with the app open.</dd>
-  <dt>what happens when the app isn't running?</dt><dd>LORE-1 needs the app to listen and talk, since that's where its thinking happens. without it, LORE-1 is a very well-made figurine.</dd>
-  <dt>does it work without the internet?</dt><dd>yes, once the app and models are downloaded. you only need a connection for updates and new personalities.</dd>
-  <dt>how do personality packs work?</dt><dd>LORE-1 comes with lore. other packs are $15 each and install into the app, so they run on your device like everything else.</dd>
-  <dt>can i see what it has learned?</dt><dd>yes. memories and learned habits are plain notes in the app. read them, delete one, or clear all of them.</dd>
- </dl>
-</div></div>
-
-<div class="sec news"><div class="wrap nw">
- <div><h2>bring it home</h2><p>every edition pairs with the companion app, from the files you print yourself to the fully assembled robot.</p></div>
- <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#shop">shop LORE-1</a><a class="btn line" href="#personalities">personalities from $15</a></div>
-</div></div>
-</section>
-
-
-<!-- PERSONALITIES -->
-<section class="view" id="v-personalities">
-<style>
-.phead{padding:56px 0 28px;text-align:center}.phead p{color:var(--mute);margin:14px auto 0;max-width:36em}
-.filt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:28px 0 36px}
-.filt button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
-.filt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:40px}
-.pc{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
-.pc .scr{height:150px;display:grid;place-items:center}
-.pc .scr div{width:120px;height:92px;border-radius:18px;background:#111318;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.pc .scr svg{width:84px}
-.pc .bd{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pc .tg{font-size:13px;color:var(--mute)}.pc p{font-size:15px;color:var(--mute);flex:1;margin-bottom:12px}
-.pc .sz{align-self:start;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--card);color:var(--mute);margin:2px 0 4px}.pc .sz.big{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc)}
-.pc .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pc .stt{font:600 20px var(--d);letter-spacing:-.02em}
-.pc .btn{min-height:42px;padding:0 18px;font-size:14px}
-.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px;margin:28px auto 0;text-align:left}
-.sizes div{border:1px solid var(--line);border-radius:16px;padding:18px}.sizes b{display:block;font:600 16px var(--d);margin-bottom:4px}.sizes span{font-size:14.5px;color:var(--mute)}
-.custom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-radius:20px;background:var(--card);padding:28px;margin-bottom:72px}
-.custom p{color:var(--mute);margin-top:6px}
-@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.pg,.sizes{grid-template-columns:1fr}}
-</style>
-<div class="wrap">
- <div class="phead"><h1>personalities for LORE-1</h1><p>each personality is a voice, a set of expressions and a way of talking, loaded into the companion app and run locally. LORE-1 ships with its own. every other pack is $15.</p>
-  <div class="sizes"><div><b>0.5B models</b><span>small and quick. fast replies, light on battery, and a good fit for phones. best for short chats, playful characters and timers.</span></div><div><b>1.5B models</b><span>larger and more thoughtful. longer answers, better follow-ups and richer stories. still runs on a recent phone, and has more headroom on a computer.</span></div></div>
- </div>
- <div class="filt" id="filt"></div>
- <div class="pg" id="pgrid"></div>
- <div class="custom"><div><h3>want to shape your own?</h3><p>tell us the character you'd want on your desk. requests guide which packs get built first.</p></div><a class="btn" href="#support">send an idea</a></div>
-</div>
-</section>
-
-<!-- ABOUT -->
-<section class="view" id="v-about">
-<style>
-.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.ab p{color:var(--mute);margin-top:16px;font-size:17px}
-.ab .ph{background:var(--studio);border-radius:24px;display:grid;grid-template-columns:repeat(2,1fr);padding:12px}
-.pr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
-.pr3 div{border-radius:20px;background:var(--card);padding:24px}.pr3 h3{margin-bottom:8px}.pr3 p{font-size:15px;color:var(--mute)}
-@media(max-width:820px){.ab,.pr3{grid-template-columns:1fr}}
-</style>
-<div class="sec"><div class="wrap">
- <div class="ab">
-  <div>
-   <h1>one maker, one workbench</h1>
-   <p>LORE-1 is designed, modelled, printed, wired and programmed by Lukas, an independent maker. there's no team page because there's no team. every shell, every firmware build and every batch passes through the same pair of hands.</p>
-   <p>it started as a passion project, something he wanted for himself: a small companion with its own character, whose conversations stay in the room. so the robot carries the face, the voice and the tracks, and the thinking happens on the phone or computer you already own.</p>
-  </div>
-  <div class="ph"><img src="pink-side.webp" alt="LORE-1 in pink" width="900" height="1000" loading="lazy"><img src="blue-front.webp" alt="LORE-1 in blue" width="900" height="1000" loading="lazy"></div>
- </div>
- <div class="pr3">
-  <div><h3>local first</h3><p>no cloud account, no subscription needed for LORE-1 to listen and reply.</p></div>
-  <div><h3>open where it counts</h3><p>the shell files are free, so you can print, repair and remix the body.</p></div>
-  <div><h3>built in batches</h3><p>small runs mean every unit is checked by hand before it leaves the bench.</p></div>
- </div>
-</div></div>
-</section>
-
-<!-- SUPPORT -->
-<section class="view" id="v-support">
-<style>
-.sp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
-.contact{border-radius:20px;background:var(--card);padding:28px;display:grid;gap:12px}
-.contact label{font-size:14px;color:var(--mute);display:grid;gap:6px}
-.contact input,.contact textarea,.contact select{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
-.contact textarea{min-height:120px;resize:vertical}
-#faq details:first-child{border-top:1px solid var(--line)}
-@media(max-width:820px){.sp{grid-template-columns:1fr}}
-</style>
-<div class="sec"><div class="wrap">
- <h1 style="margin-bottom:32px">support</h1>
- <div class="sp">
-  <div id="faq"></div>
-  <form class="contact" id="contact">
-   <h3>get in touch</h3>
-   <label>name<input id="cname" required autocomplete="name"></label>
-   <label>email<input id="cemail" type="email" required autocomplete="email"></label>
-   <label>topic<select id="ctopic"><option>question before buying</option><option>my order</option><option>companion app</option><option>personality idea</option><option>build help</option></select></label>
-   <label>message<textarea id="cmsg" required></textarea></label>
-   <button class="btn" type="submit">send message</button>
-   <p class="sub2" id="cok"></p>
-  </form>
- </div>
-</div></div>
-</section>
-
-<!-- CHECKOUT -->
-<section class="view" id="v-checkout">
-<style>
-.co-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:calc(100vh - 69px)}
-.co-l{padding:32px clamp(16px,4vw,56px) 64px;display:flex;justify-content:flex-end}
-.co-l>div{width:100%;max-width:580px}
-.co-r{background:var(--card);border-left:1px solid var(--line);padding:32px clamp(16px,4vw,48px)}
-.co-r>div{max-width:440px;position:sticky;top:100px}
-.steps{display:flex;gap:8px;font-size:13px;color:var(--mute);margin-bottom:24px;flex-wrap:wrap}
-.steps span.on{color:var(--ink);font-weight:600}
-.co-sec{margin-bottom:28px}
-.co-sec h3{font-size:18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
-.co-sec h3 small{font:500 13px Inter;color:var(--mute)}
-.f{display:grid;gap:10px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.fld{position:relative}
-.fld input,.fld select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:20px 14px 6px;font-size:16px}
-.fld select{padding-top:18px}
-.fld label{position:absolute;left:15px;top:6px;font-size:12px;color:var(--mute);pointer-events:none}
-.fld.bad input,.fld.bad select{border-color:var(--err)}
-.fld .er{display:none;color:var(--err);font-size:12.5px;margin-top:4px}.fld.bad .er{display:block}
-.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);margin-top:4px}
-.chk input{width:18px;height:18px;accent-color:var(--acc)}
-.opts{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.opts label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
-.opts label:last-child{border-bottom:0}
-.opts label small{display:block;color:var(--mute);font-size:13px}
-.opts input{accent-color:var(--acc);width:18px;height:18px;flex:none}
-.opts .l{display:flex;gap:12px;align-items:center}
-.paybox{border:1px dashed var(--line);border-radius:12px;padding:18px;font-size:14.5px;color:var(--mute);background:var(--bg)}
-.paybox b{color:var(--ink)}
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;font-size:12.5px;color:var(--mute);text-align:center}
-.trust div{padding:10px 6px;border-radius:10px;background:var(--card)}
-.co-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
-.co-nav a{font-size:14px;color:var(--acc);text-decoration:none}
-.sumline{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:14px}
-.sumline .im{position:relative;width:64px;height:64px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
-.sumline .im img{width:100%;height:100%;object-fit:contain}
-.sumline .im i{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;border-radius:11px;background:#5a606d;color:#fff;font:600 12px Inter;font-style:normal;display:grid;place-items:center;padding:0 6px}
-.sumline b{font-size:14.5px;font-weight:600;display:block}.sumline small{font-size:13px;color:var(--mute)}
-.disc{display:flex;gap:8px;margin:18px 0;padding-top:18px;border-top:1px solid var(--line)}
-.disc input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;font-size:16px}
-.disc button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
-.rows{display:grid;gap:8px;font-size:14.5px;padding-top:14px;border-top:1px solid var(--line)}
-.rows div{display:flex;justify-content:space-between;gap:12px}.rows span:last-child{text-align:right}
-.rows .tot{font:600 20px var(--d);padding-top:10px}
-.rows .tot small{font:500 12px Inter;color:var(--mute);margin-right:6px}
-.motog{display:none}
-.done{text-align:center;max-width:560px;margin:0 auto;padding:64px 16px}
-.done .ck{width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);display:grid;place-items:center;margin:0 auto 20px;font-size:30px}
-.done p{color:var(--mute);margin-top:12px}
-@media(max-width:900px){.co-g{grid-template-columns:1fr}.co-r{order:-1;border-left:0;border-bottom:1px solid var(--line);padding:0 16px}.co-r>div{position:static;max-width:none}.co-l{padding-top:24px;justify-content:stretch}.co-l>div{max-width:none}
- .motog{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;border:0;background:none;color:var(--acc);font-size:14.5px}.motog b{color:var(--ink);font:600 17px var(--d)}
- .sumbody{display:none;padding-bottom:20px}.sumbody.open{display:block}.f3{grid-template-columns:1fr 1fr}.f3 .fld:first-child{grid-column:1/-1}}
-@media(max-width:420px){.f2{grid-template-columns:1fr}}
-</style>
-<div id="coMain" class="co-g">
- <div class="co-l"><div>
-  <div class="steps" id="steps"><span class="on">cart</span>›<span>information</span>›<span>shipping</span>›<span>payment</span></div>
-  <form id="coForm" novalidate>
-   <div class="co-sec">
-    <h3>contact <small id="coDigital"></small></h3>
-    <div class="f">
-     <div class="fld"><input id="coEmail" type="email" autocomplete="email" placeholder=" " required><label for="coEmail">email</label><div class="er">enter a valid email address</div></div>
-     <label class="chk"><input type="checkbox" id="coNews" checked> email me build notes and batch updates</label>
+<!-- ================= home ================= -->
+<div class="view" id="v-home">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1 tabindex="-1">this is LORE-&#8288;1.<br>it has a mind of&nbsp;its&nbsp;own.</h1>
+      <p class="lede">a small desktop robot that thinks for itself. it notices what's going on around it, decides what to do about it, and learns more the longer you have it.</p>
+      <div class="btns"><a class="btn" href="#shop">meet LORE-&#8288;1</a><a class="btn quiet" href="#shop" data-3d>spin it in 3D</a></div>
+      <p class="aside">128mm tall, handmade, and curious about you.</p>
     </div>
-   </div>
-   <div class="co-sec" id="shipSec">
-    <h3>delivery</h3>
-    <div class="f">
-     <div class="fld"><select id="coCountry" autocomplete="country-name"><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Australia</option><option>Japan</option><option>other</option></select><label for="coCountry">country / region</label></div>
-     <div class="f2"><div class="fld"><input id="coFirst" autocomplete="given-name" placeholder=" " required><label for="coFirst">first name</label><div class="er">required</div></div><div class="fld"><input id="coLast" autocomplete="family-name" placeholder=" " required><label for="coLast">last name</label><div class="er">required</div></div></div>
-     <div class="fld"><input id="coAddr" autocomplete="address-line1" placeholder=" " required><label for="coAddr">address</label><div class="er">required</div></div>
-     <div class="fld"><input id="coAddr2" autocomplete="address-line2" placeholder=" "><label for="coAddr2">apartment, suite, etc. (optional)</label></div>
-     <div class="f3"><div class="fld"><input id="coCity" autocomplete="address-level2" placeholder=" " required><label for="coCity">city</label><div class="er">required</div></div><div class="fld"><input id="coState" autocomplete="address-level1" placeholder=" "><label for="coState">state / province</label></div><div class="fld"><input id="coZip" autocomplete="postal-code" placeholder=" " required><label for="coZip">zip / postal code</label><div class="er">required</div></div></div>
-     <div class="fld"><input id="coPhone" type="tel" autocomplete="tel" placeholder=" "><label for="coPhone">phone (optional, for delivery updates)</label></div>
+    <div class="stand">
+      <div class="pic"><img id="heroImg" src="white-34.webp" alt="LORE-1 in arctic white" width="960" height="960" fetchpriority="high"></div>
+      <div class="dots" data-dots role="group" aria-label="shell color"></div>
     </div>
-   </div>
-   <div class="co-sec" id="methodSec">
-    <h3>shipping method</h3>
-    <div class="opts" id="methods"></div>
-   </div>
-   <div class="co-sec">
-    <h3>payment</h3>
-    <div class="paybox"><b>payment isn't connected in this preview.</b> when orders open, this step hands off to a secure card and wallet checkout. nothing you enter here is sent anywhere.</div>
-    <div class="trust"><div>secure checkout at launch</div><div>made to order by hand</div><div>free, open shell files</div></div>
-   </div>
-   <button class="btn acc" type="submit" style="width:100%;min-height:56px;font-size:16px" id="placeBtn">review order</button>
-   <div class="co-nav" style="margin-top:16px"><a href="#shop">‹ return to the shop</a><span class="sub2">prices in USD</span></div>
-  </form>
- </div></div>
- <aside class="co-r"><div>
-  <button class="motog" id="moTog" type="button"><span id="moTogT">show order summary ▾</span><b id="moTot"></b></button>
-  <div class="sumbody" id="sumBody">
-   <div id="sumLines"></div>
-   <form class="disc" id="discForm"><input id="discCode" placeholder="discount code" aria-label="discount code"><button type="submit">apply</button></form>
-   <p class="sub2" id="discMsg" style="margin:-8px 0 12px"></p>
-   <div class="rows" id="sumRows"></div>
+  </div></section>
+
+  <section class="sec mind" id="mind"><div class="wrap">
+    <div class="pair flip">
+      <div>
+        <h2>it doesn't wait to be asked</h2>
+        <p class="lede">talk to LORE-&#8288;1 and it will answer. but leave it alone for a while and that's when it gets interesting. it looks around, wanders over, starts a conversation, or decides it would rather sit in its corner and think.</p>
+        <p class="lede">what it does next comes from three things.</p>
+      </div>
+      <div class="shot"><img src="glance.webp" alt="LORE-1 looking back over its shoulder" width="960" height="960" loading="lazy"></div>
+    </div>
+    <div class="three">
+      <div><h3>its experience</h3><p>what it has seen, what you've talked about, what went well last time and what didn't.</p></div>
+      <div><h3>its environment</h3><p>your desk, the room, what's usually there and what changed since yesterday.</p></div>
+      <div><h3>the moment</h3><p>the time of day, how long it's been quiet, and whether now is really a good time.</p></div>
+    </div>
+    <div class="day"><h3 class="day-title">so a day with it might go like this</h3><ol id="day"></ol></div>
+    <p class="aside">a fully autonomous being, within the realms of current technology of course. this is what i'm building it to be, and it gets closer with every version.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head"><h2>three ways to get one</h2><p>it's the same robot each time. it just depends how much of it you'd like to build yourself.</p></div>
+    <div class="tiers" id="tiers"></div>
+  </div></section>
+
+  <section class="sec alt"><div class="wrap">
+    <div class="facts">
+      <div><h3>it talks with you</h3><p>it hears you, thinks it over, and answers out loud with its face and its hands.</p></div>
+      <div><h3>it gets around</h3><p>two tank tracks under a small body. it turns on the spot and goes where it likes.</p></div>
+      <div><h3>its mind stays home</h3><p>it thinks on your own phone or computer, so what it knows about you lives with you.</p></div>
+      <div><h3>it's made by hand</h3><p>i design, print and build every one of them myself.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head"><h2>six colors, same curious mind</h2><p>the kit and the assembled robot come in the color you choose. if you print your own, it can be any color you can find.</p></div>
+    <div class="colors" id="colors"></div>
+  </div></section>
+
+  <section class="sec alt"><div class="wrap pair flip">
+    <div>
+      <h2>what's under the hat</h2>
+      <p class="lede">from across the room it looks like a coffee cup with a hat on. take the shell off and there's a small body in there, and every part of it is in the build kit.</p>
+      <ul class="parts" id="parts"></ul>
+    </div>
+    <div class="shot"><img src="inside.webp" alt="LORE-1 with its shell off: the screen on its neck servo, the arm servos, speaker, battery and motors" width="960" height="960" loading="lazy"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="pair" style="margin-bottom:clamp(28px,4vw,48px)">
+      <blockquote>“it started as a passion project, something that i wanted for myself. maybe you would want one too.”</blockquote>
+      <div><p class="by" style="margin-top:0">Lukas, who makes LORE-&#8288;1</p><a class="btn quiet" href="#about">the rest of the story</a></div>
+    </div>
+    <div class="lineup"><img src="lineup.webp" alt="six LORE-1 robots together, one in each color. the blue one is waving" width="1900" height="860" loading="lazy"></div>
+  </div></section>
+
+  <section class="dark sec" id="signup"><div class="wrap">
+    <div><h2>hear when the next batch is ready</h2><p>one short email per batch, and that's it.</p></div>
+    <div>
+      <form data-send="signup" data-ok="you're on the list. i'll write when there are robots."><fieldset class="mail" style="border:0;margin:0;padding:0"><input name="email" type="email" required placeholder="you@example.com" aria-label="your email" autocomplete="email"><button class="btn">tell me</button></fieldset><p data-status role="status"></p></form>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= shop ================= -->
+<div class="view" id="v-shop">
+  <div class="wrap product">
+    <div class="gallery">
+      <div class="stage" id="stage">
+        <div class="reel" id="reel" tabindex="0" role="group" aria-label="photos of LORE-1"></div>
+        <div id="viewer"></div>
+        <span class="tagline" id="shotName" aria-live="polite"></span>
+        <button class="spin" id="spin">spin it in 3D</button>
+      </div>
+      <div class="thumbs"><button class="arrow" id="prev" aria-label="previous photo">←</button><span id="thumbs" style="display:contents"></span><button class="arrow" id="next" aria-label="next photo">→</button></div>
+    </div>
+    <div>
+      <h1 tabindex="-1">LORE-&#8288;1</h1>
+      <p class="lede">a smart, alert desktop companion. it moves around, thinks for itself, and learns more the longer you have it.</p>
+      <p class="cost-big" id="cost" aria-live="polite"></p>
+      <p class="small" id="costNote"></p>
+      <fieldset class="opt"><legend>how much would you like to build?</legend><div class="eds" id="eds"></div></fieldset>
+      <fieldset class="opt" id="colorOpt"><legend>shell color: <b data-colorname></b></legend><div class="dots" data-dots></div></fieldset>
+      <div class="buy" id="buy">
+        <div class="qty" id="qtyBox"><button id="less" aria-label="one less">−</button><output id="qty" aria-label="quantity">1</output><button id="plus" aria-label="one more">+</button></div>
+        <button class="btn quiet" id="addBtn">add to cart</button>
+        <button class="btn main wide" id="buyBtn">buy it now</button>
+      </div>
+      <p class="buynote" id="buyNote"></p>
+      <div class="folds">
+        <details open><summary>what you get</summary><div><ul class="ticks" id="box"></ul></div></details>
+        <details><summary>specs</summary><div><dl class="specs" id="specs"></dl></div></details>
+        <details><summary>where the thinking happens</summary><div>LORE-&#8288;1 sends your voice to the companion app on your phone or computer. whisper.cpp turns it into text, llama.cpp writes the reply, and LORE-&#8288;1 says it back with its face, arms and tracks. the parts it does on its own work the same way, from what it remembers and what it notices. <a href="#app">how the app works</a></div></details>
+        <details><summary>shipping and returns</summary><div>i build in small batches and yours ships when its batch is finished. shipping cost, timing and the returns policy are shown before you pay.</div></details>
+      </div>
+    </div>
   </div>
- </div></aside>
+
+  <section class="sec alt"><div class="wrap size">
+    <strong>128</strong>
+    <div><p>millimeters, tracks to hat.</p><span>small enough to live next to your keyboard. big enough that you notice when it looks at you.</span></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap pair flip">
+    <div>
+      <h2>made to come apart</h2>
+      <p class="lede">23 printed parts, held together with small screws. if something breaks you can print it again, and if you want to change it, change it. it's yours.</p>
+      <div class="btns" style="margin-top:28px"><button class="btn quiet" data-3d>look around it in 3D</button></div>
+    </div>
+    <div class="shot wide"><img src="apart.webp" alt="LORE-1 taken apart: visor, front and rear shells, arms, and the electronics in the middle" width="1300" height="900" loading="lazy"></div>
+  </div></section>
+  <div class="sticky" id="sticky"><div class="wrap"><div class="shot"><img id="stickyImg" src="white-front.webp" alt="" width="960" height="960"></div><p><b id="stickyName"></b><span id="stickyCost"></span></p><button class="btn main" id="stickyBtn">add to cart</button></div></div>
 </div>
-<div id="coDone" class="done" hidden>
- <div class="ck">✓</div>
- <h2>you're all set (preview)</h2>
- <p id="doneTxt"></p>
- <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#home" id="doneHome">back to the store</a><a class="btn ghost" href="#personalities">browse personalities</a></div>
+
+<!-- ================= app ================= -->
+<div class="view" id="v-app">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1 tabindex="-1">the robot is the body. the app is where it thinks.</h1>
+      <p class="lede">the companion app runs on your phone or your computer. it's where LORE-&#8288;1 listens, remembers, and makes up its mind.</p>
+      <div class="btns"><a class="btn" href="#shop">meet LORE-&#8288;1</a><a class="btn quiet" href="#personalities">personalities</a></div>
+      <p class="note">the app is being built alongside the robot. this page describes how it's designed to work.</p>
+    </div>
+    <div class="stand"><div class="pic"><img src="listen.webp" alt="LORE-1 in obsidian, turning its head toward you" width="960" height="960" loading="lazy"></div></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head"><h2>when you talk to it</h2><p>you say something and it answers. here's what happens in between.</p></div>
+    <ol class="flow">
+      <li><h3>it hears you</h3><p>the mic in its head picks up your voice and sends it to the app.</p></li>
+      <li><h3>it understands</h3><p>whisper.cpp turns your voice into words it can read.</p></li>
+      <li><h3>it thinks</h3><p>llama.cpp works out a reply from its personality and what it remembers about you.</p></li>
+      <li><h3>it finds its voice</h3><p>the reply becomes speech, with cues for how to move.</p></li>
+      <li><h3>it answers</h3><p>the voice comes out of its chest while the face, arms and tracks join in.</p></li>
+    </ol>
+    <p class="say">“lore, are you awake?”<br>“i am now.”</p><p class="small">and it comes out of its corner to see what you want.</p>
+  </div></section>
+
+  <section class="sec alt"><div class="wrap">
+    <div class="head"><h2>when you don't</h2><p>this is the part i care about most. nobody has said anything, and it still has something to do. the same four steps keep going around, quietly, for as long as it's awake.</p></div>
+    <ol class="flow four">
+      <li><h3>it notices</h3><p>the time, the quiet, the sound of you coming back. something is always a little different.</p></li>
+      <li><h3>it considers</h3><p>who it is, what it knows about you, and what happened the last time things were like this.</p></li>
+      <li><h3>it decides</h3><p>go over, say something, look around, or leave you to it. doing nothing is also a decision.</p></li>
+      <li><h3>it remembers</h3><p>how that went. next time, it starts from there.</p></li>
+    </ol>
+    <p class="say">give it a week and it's a little different. give it a year and there isn't another one like it.</p>
+    <p class="small">this is what LORE-&#8288;1 is growing into. before the first batch ships i'll be clear about what it can do from day one.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head"><h2>phone or computer</h2><p>either one works. pick whichever you'd rather leave running.</p></div>
+    <div class="boxes">
+      <div class="box"><h3>on your phone</h3><p>recent phones can run small speech and language models at a comfortable talking speed. your phone can be its whole mind.</p><p><b>android</b> can keep listening in the background, with a notification while it runs.</p><p><b>iPhone</b> works best with the app open. iOS is strict about background work, so replies slow down when it's off screen.</p></div>
+      <div class="box"><h3>on your computer</h3><p>more memory and more power, so LORE-&#8288;1 can run a bigger model and think a little deeper.</p><p>it sits in the background while you work. a good pick if your computer is on all day anyway.</p></div>
+    </div>
+    <p class="small" style="margin-top:18px">i'll list exact phone and computer requirements here before the first batch ships.</p>
+  </div></section>
+
+  <section class="sec alt"><div class="wrap">
+    <div class="head"><h2>what it knows stays with you</h2><p>something that gets to know you this well should live at your place.</p></div>
+    <dl class="rows">
+      <div><dt>your voice</dt><dd>goes from the robot to the app, and gets turned into text there, on your device.</dd></div>
+      <div><dt>your conversations</dt><dd>saved in the app, on your device.</dd></div>
+      <div><dt>its memories</dt><dd>plain notes you can read. delete one, or clear all of them and meet again for the first time.</dd></div>
+      <div><dt>the internet</dt><dd>needed to download the app, its models and new personalities. after that it thinks fine without it.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="head"><h2>setting it up</h2><p>about as hard as pairing headphones, with more eye contact.</p></div>
+    <ol class="flow four">
+      <li><h3>get the app</h3><p>install it on your phone or computer and let it download its models.</p></li>
+      <li><h3>wake it up</h3><p>charge LORE-&#8288;1 and switch it on. the face lights up when it's ready.</p></li>
+      <li><h3>connect them</h3><p>the app finds the robot and connects.</p></li>
+      <li><h3>say hello</h3><p>set it on your desk and give it a minute to look around.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="sec alt"><div class="wrap help">
+    <div><h2>app questions</h2><div class="folds" id="appFaq"></div></div>
+    <div class="shot"><img src="hello.webp" alt="LORE-1 in blue, waving" width="960" height="960" loading="lazy"></div>
+  </div></section>
 </div>
-</section>
+
+<!-- ================= personalities ================= -->
+<div class="view" id="v-personalities">
+  <section class="sec"><div class="wrap">
+    <div class="head"><h1 tabindex="-1">same body, different mind</h1><p>a personality changes what LORE-&#8288;1 pays attention to, how it talks, and what it decides to do when nobody's asking. lore is included. the others are $15 each and arrive in the app as they're released.</p></div>
+    <article class="first">
+      <div class="first-pic"><img id="loreImg" src="white-34.webp" alt="LORE-1" width="960" height="960"></div>
+      <div>
+        <span class="small">comes with every robot</span>
+        <h2>lore</h2>
+        <p>the one it wakes up with. curious, warm, and a little shy the first few days. it asks how something went because it wants to know, and it's happy to just be in the room with you.</p>
+        <p class="alone"><b>left alone</b>it goes looking for whatever changed since yesterday. then it comes to find you.</p>
+      </div>
+    </article>
+  </div></section>
+  <section class="sec alt"><div class="wrap">
+    <div class="head"><h2>quick minds</h2><p>small 0.5B models. they answer right away, run easily on a phone, and say a lot with a look.</p></div>
+    <div class="packs" data-packs="0.5B"></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="head"><h2>deep minds</h2><p>larger 1.5B models. they follow a longer conversation, remember more of it, and take their time.</p></div>
+    <div class="packs" data-packs="1.5B"></div>
+  </div></section>
+</div>
+
+<!-- ================= about ================= -->
+<div class="view" id="v-about"><section class="sec"><div class="wrap">
+  <div class="pair">
+    <div class="story">
+      <h1 tabindex="-1">i wanted a small robot with a mind of its own.</h1>
+      <p>it started as a passion project, something that i wanted for myself.</p>
+      <p>most things on a desk are waiting for you. they do nothing until you need something. i kept thinking about the other kind, something small that's just there, awake, doing its own thing, and happy when you show up.</p>
+      <p>so what would it do when nobody's talking to it? where would it go? would it be a little different by next week? those are the questions i build LORE-&#8288;1 around.</p>
+      <p>a fully autonomous being, within the realms of current technology of course. i design it, model it, print it, wire it and write its code, and every version gets a bit closer.</p>
+      <p>maybe you would want one too.</p>
+      <p style="color:var(--ink);font-weight:600">Lukas</p>
+      <div class="btns" style="margin-top:28px"><a class="btn" href="#shop">meet LORE-&#8288;1</a><a class="btn quiet" href="#support">say hi</a></div>
+    </div>
+    <div class="shot"><img src="lookup.webp" alt="LORE-1 in gold, looking up at you from the desk" width="960" height="960" loading="lazy"></div>
+  </div>
+  <div class="three">
+    <div><h3>it thinks at home</h3><p>its mind runs on your own phone or computer. what you tell it stays between the two of you.</p></div>
+    <div><h3>you can open it up</h3><p>the source files are free. print it, fix it, change it, see what you come up with.</p></div>
+    <div><h3>small batches</h3><p>it's just me, so i make a few at a time and check every one before it leaves.</p></div>
+  </div>
+</div></section></div>
+
+<!-- ================= support ================= -->
+<div class="view" id="v-support"><section class="sec"><div class="wrap help">
+  <div><h1 tabindex="-1">questions</h1><p class="lede">here are the ones that come up most. if yours isn't here, write to me.</p><div class="folds" id="faq"></div></div>
+  <form data-send="message" data-ok="got it. i read everything myself, so give me a little time."><fieldset class="write" style="border:0;margin:0">
+    <h2 style="font-size:24px">write to me</h2>
+    <label>name<input name="name" required autocomplete="name"></label>
+    <label>email<input name="email" type="email" required autocomplete="email"></label>
+    <label>about<select name="topic" id="topic"><option>a question before buying</option><option>my order</option><option>the companion app</option><option>personality idea</option><option>build help</option></select></label>
+    <label>message<textarea name="message" required></textarea></label>
+    <button class="btn">send it</button><p class="small" data-status role="status"></p>
+  </fieldset></form>
+</div></section></div>
+
+<!-- ================= checkout ================= -->
+<div class="view" id="v-checkout">
+  <div class="co" id="co">
+    <form class="co-form" id="coForm" novalidate>
+      <h1 tabindex="-1">checkout</h1>
+      <p class="small preview">this is a preview. payments aren't on yet, so nothing is sent or charged.</p>
+      <h2>contact</h2><div class="fields" id="coContact"></div>
+      <div id="coShip"><h2>where will it live?</h2><div class="fields" id="coAddress"></div>
+      <h2>shipping</h2><p class="small">ships when your batch is finished. the rate and timing are shown before you pay.</p></div>
+      <button class="btn main" style="width:100%;margin-top:28px;min-height:56px">finish the preview</button>
+      <p style="text-align:center;margin-top:12px"><a class="small" href="#shop">back to the shop</a></p>
+    </form>
+    <aside class="co-sum" aria-label="order summary"><div>
+      <button type="button" id="sumToggle" aria-expanded="false" aria-controls="sumBody"><span>show what's in your order</span><b></b></button>
+      <div id="sumBody"></div>
+    </div></aside>
+  </div>
+  <div class="done" id="coEmpty" hidden><div class="shot"><img src="white-back.webp" alt="" width="960" height="960"></div><h1 tabindex="-1">your cart is empty</h1><p>LORE-&#8288;1 is trying not to look disappointed.</p><a class="btn" href="#shop">meet LORE-&#8288;1</a></div>
+  <div class="done" id="coDone" hidden><div class="shot"><img src="hello.webp" alt="" width="960" height="960"></div><h1 tabindex="-1">that's the whole checkout</h1><p>this was a preview, so no order was placed and nothing was charged.</p><div class="btns"><a class="btn" href="#home">back to the start</a><a class="btn quiet" href="#personalities">see the personalities</a></div></div>
+</div>
 </main>
 
-<style>
-footer{border-top:1px solid var(--line);padding:56px 0 32px;font-size:14px;color:var(--mute)}
-.fg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
-.fg h4{margin:0 0 12px;color:var(--ink);font:600 15px var(--d)}
-.fg a{display:block;text-decoration:none;padding:4px 0}.fg a:hover{color:var(--ink)}.fg a.logo{display:flex}
-.fbt{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
-body.co footer{display:none}
-@media(max-width:720px){.fg{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.fg>div:first-child{grid-column:1/-1}}
-</style>
 <footer><div class="wrap">
- <div class="fg">
-  <div><a class="logo" href="#home" style="color:var(--ink);padding:0"><span class="face"><svg viewBox="0 0 22 14"><rect x="3" y="2" width="5" height="6" rx="2.5" fill="#6fe6f2"/><rect x="14" y="2" width="5" height="6" rx="2.5" fill="#6fe6f2"/><path d="M8 11q3 2 6 0" stroke="#6fe6f2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></span>LORE-1</a><p style="margin-top:14px;max-width:26em">a small desktop companion, built by hand. rolls around your desk, thinks on your own devices.</p></div>
-  <div><h4>shop</h4><a href="#shop">LORE-1</a><a href="#shop" data-ed="files">free source files</a><a href="#shop" data-ed="kit">build kit</a><a href="#personalities">personalities</a></div>
-  <div><h4>learn</h4><a href="#app">companion app</a><a href="#about">about</a><a href="#support">faq</a></div>
-  <div><h4>help</h4><a href="#support">contact</a><a href="#support">shipping</a><a href="#support">build help</a></div>
- </div>
- <div class="fbt"><span>© 2026 LORE-1</span><span>renders from the LORE-1 CAD model · prices and policies are a preview</span></div>
+  <div class="foot">
+    <div><a class="logo" href="#home"><img src="icon.png" alt="" width="34" height="34">LORE-&#8288;1</a><p>a small robot with a mind of its own. it would like to live on your desk.</p></div>
+    <div><h2>shop</h2><ul><li><a href="#shop" data-ed="assembled">assembled</a></li><li><a href="#shop" data-ed="kit">build kit</a></li><li><a href="#shop" data-ed="files">free source files</a></li><li><a href="#personalities">personalities</a></li></ul></div>
+    <div><h2>more</h2><ul><li><a href="#app">the companion app</a></li><li><a href="#about">about</a></li><li><a href="#support">questions</a></li><li><a href="#support" data-topic="build help">build help</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 LORE-&#8288;1</span><span>images are renders of the real CAD model. prices in USD.</span></div>
 </div></footer>
 
-<style>
-.scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
-.scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .3s,visibility .3s;visibility:hidden;display:flex;flex-direction:column}
-.drawer.on{transform:none;visibility:visible}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.dl{flex:1;overflow:auto;padding:8px 20px}
-.li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
-.li .im{background:var(--studio);border-radius:12px;aspect-ratio:1;display:grid;place-items:center}
-.li .im img{width:100%;height:100%;object-fit:contain}
-.li b{display:block;font-weight:600;font-size:15px}.li small{color:var(--mute);font-size:13px;display:block}
-.li .q{display:flex;align-items:center;gap:4px;margin-top:8px}
-.li .q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none}
-.li .rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;padding:4px 0;margin-top:6px}
-.ups{padding:16px 0}
-.ups h4{margin:0 0 10px;font:600 14px var(--d)}
-.up{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
-.up .fc{width:44px;height:36px;border-radius:9px;background:#111318;display:grid;place-items:center;flex:none}.up .fc svg{width:32px}
-.up div{flex:1;font-size:14px}.up div small{display:block;color:var(--mute);font-size:12.5px}
-.up button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600}
-.df{padding:20px;border-top:1px solid var(--line);display:grid;gap:12px}
-.tot2{display:flex;justify-content:space-between;font-weight:600;font-size:17px}
-.empty{text-align:center;color:var(--mute);padding:48px 0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;z-index:60;transition:transform .3s,visibility .3s;visibility:hidden;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
-.toast.on{transform:translate(-50%,0);visibility:visible}.toast.up2{bottom:96px}
-.search{position:fixed;inset:0 0 auto 0;background:var(--bg);z-index:42;padding:16px 0;border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .25s,visibility .25s;visibility:hidden}
-.search.on{transform:none;visibility:visible}
-.search input{width:100%;font-size:18px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.sres a{display:block;padding:12px 4px;text-decoration:none;border-bottom:1px solid var(--line)}
-</style>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="cart">
- <div class="dh"><h3>your cart</h3><button class="ib" id="closeCart" aria-label="close cart"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div class="dl"><div id="lines"></div><div class="ups" id="ups"></div></div>
- <div class="df" id="foot"><div class="tot2"><span>subtotal</span><span id="sub"></span></div><span class="sub2">shipping and taxes calculated at checkout.</span><button class="btn" id="checkout">check out</button></div>
-</aside>
-<div class="search" id="search"><div class="wrap"><input id="q" placeholder="search the store" aria-label="search"><div class="sres" id="sres"></div></div></div>
-<div class="toast" id="toast"></div>
-
-<script>
-{
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COLORS=[
- {id:'white',name:'arctic white',hex:'#e7e7e2',lin:[0.7772,0.7748,0.738],r:.42,m:0},
- {id:'black',name:'obsidian',hex:'#565656',lin:[0.0642,0.0638,0.064],r:.38,m:.35},
- {id:'gray',name:'graphite',hex:'#a9a9ab',lin:[0.3606,0.3591,0.3703],r:.34,m:.6},
- {id:'gold',name:'gold',hex:'#d5c2a2',lin:[0.646,0.5017,0.333],r:.32,m:.85},
- {id:'pink',name:'fuchsia',hex:'#cd3a77',lin:[0.6114,0.017,0.1591],r:.16,m:0,tub:true},
- {id:'blue',name:'blue',hex:'#3c75b7',lin:[0.0195,0.152,0.4666],r:.16,m:0,tub:true}];
-const EDS=[
- {id:'files',name:'source files',price:0,short:'free to download, print and build yourself',tag:'',list:['printable shell files for every part','editable CAD source','wiring guide and parts list','print in any filament you like'],box:['digital download: shell STLs and CAD source','wiring guide and bill of materials','assembly notes'],colors:false},
- {id:'kit',name:'build kit',price:199,short:'every part, you assemble',tag:'recommended',list:['finished printed shell in your colour','all electronics, motors and servos','TPU tracks, wheels and M2 screws','step-by-step build guide'],box:['printed and finished shell in your colour','ESP32-S3 controller and 1.69″ display','INMP441 microphone, MAX98357A amp and speaker','2 N10 gearmotors with DRV8833 driver','head servo and 2 arm micro servos','TPU tracks, wheels, LiPo battery and charger','M2 screws and the build guide'],colors:true},
- {id:'assembled',name:'assembled',price:399,short:'built, tested, ready to say hello',tag:'',list:['hand-assembled and tested','tuned motion and expressions','ready to pair with your phone or computer','arrives charged'],box:['LORE-1, fully assembled and tested','charging cable','quick start card for the companion app'],colors:true}];
-const SPECS=['height: 128mm','face: 1.69″ colour display behind a clear visor','controller: ESP32-S3 in the head','voice: INMP441 microphone, MAX98357A amp, 30×20mm speaker','motion: metal-gear head servo, a micro servo in each arm','drive: two N10 gearmotors, DRV8833 driver, TPU tracks on four wheels','power: rechargeable LiPo with onboard charger','assembly: printed shell held together with M2 screws','AI: whisper.cpp and llama.cpp, running in the app on your phone or computer'];
-const PARTS=[['ESP32-S3','the controller in the head'],['1.69″ display','LORE-1\'s face'],['INMP441 mic','hears you'],['MAX98357A + speaker','its voice'],['head servo','turns to look around'],['2 arm servos','gestures while it talks'],['2 N10 gearmotors','drive the tracks'],['LiPo + charger','power for the day']];
-const PERS=[
- {n:'lore',t:'the original',c:'companions',m:'1.5B',d:'curious, warm and a little shy. the personality LORE-1 ships with.',s:'included',e:'happy'},
- {n:'tinker',t:'code buddy',c:'productivity',m:'1.5B',d:'reads your error messages back, rubber-ducks your bugs, cheers when tests pass.',e:'focus'},
- {n:'night owl',t:'wind-down guide',c:'calm',m:'0.5B',d:'parks itself in its corner after dark, dims its face, guides breathing exercises and reminds you to stop working.',e:'sleepy'},
- {n:'archivist',t:'storyteller',c:'creative',m:'1.5B',d:'long-form stories, history rabbit holes and bedtime tales told in chapters.',e:'happy'},
- {n:'deadpan',t:'dry humour',c:'companions',m:'0.5B',d:'unimpressed by everything, especially your third coffee.',e:'flat'},
- {n:'coach',t:'focus timer',c:'productivity',m:'0.5B',d:'runs focus sessions, tracks streaks and rolls over to you when a break is due.',e:'focus'},
- {n:'critter',t:'desk pet',c:'playful',m:'0.5B',d:'no words, just beeps, faces and motion. follows you around the desk and sulks when ignored.',e:'happy'},
- {n:'scout',t:'explorer',c:'playful',m:'0.5B',d:'loves to roam. maps every corner of your desk and narrates each trip like a nature documentary.',e:'focus'},
- {n:'quizmaster',t:'trivia host',c:'playful',m:'0.5B',d:'quick-fire trivia rounds, keeps score, does a victory lap when you win.',e:'happy'},
- {n:'sage',t:'deep thinker',c:'calm',m:'1.5B',d:'slow conversations about big questions. asks good follow-ups and actually remembers your answers.',e:'sleepy'},
- {n:'linguist',t:'language partner',c:'learning',m:'1.5B',d:'practice a new language out loud. corrects you gently and keeps track of the words you miss.',e:'focus'},
- {n:'planner',t:'daily organiser',c:'productivity',m:'1.5B',d:'talks through your day each morning and checks in on how it went at night.',e:'flat'}];
-const EYES={happy:'<rect x="10" y="10" width="20" height="24" rx="10" fill="#6fe6f2"/><rect x="54" y="10" width="20" height="24" rx="10" fill="#6fe6f2"/><path d="M32 44q10 8 20 0" stroke="#6fe6f2" stroke-width="4" fill="none" stroke-linecap="round"/>',focus:'<rect x="10" y="16" width="22" height="12" rx="6" fill="#6fe6f2"/><rect x="52" y="16" width="22" height="12" rx="6" fill="#6fe6f2"/><path d="M34 44h16" stroke="#6fe6f2" stroke-width="4" stroke-linecap="round"/>',sleepy:'<path d="M10 22q10 8 20 0M54 22q10 8 20 0" stroke="#9fb4ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 44q6 4 12 0" stroke="#9fb4ff" stroke-width="4" fill="none" stroke-linecap="round"/>',flat:'<rect x="10" y="18" width="20" height="10" rx="3" fill="#6fe6f2"/><rect x="54" y="18" width="20" height="10" rx="3" fill="#6fe6f2"/><path d="M32 44h20" stroke="#6fe6f2" stroke-width="4" stroke-linecap="round"/>'};
-const TINT={companions:'#e9f0ff',productivity:'#e7f6f3',calm:'#efeafb',creative:'#fbf0e4',playful:'#fce9ee',learning:'#e5f2fb'};
-const SIZE={'0.5B':'quick and light','1.5B':'deeper conversation'};
-const PPRICE=15;
-const money=n=>n?'$'+n.toFixed(2):'free';
-const pr=n=>n?'$'+n:'free';
-const lp=l=>l.kind==='p'?PPRICE:EDS.find(x=>x.id===l.ed).price;
-const st={ed:'kit',col:'white',img:0,cart:[],filter:'all',ship:'batch'};
-try{st.cart=JSON.parse(localStorage.getItem('lore1-cart')||'[]').filter(l=>l&&l.q>0&&(l.kind==='p'?PERS.some(p=>p.n===l.n):EDS.some(e=>e.id===l.ed)))}catch(e){st.cart=[]}
-const save=()=>{try{localStorage.setItem('lore1-cart',JSON.stringify(st.cart))}catch(e){}};
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.toggle('up2',$('sticky').classList.contains('on'));t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
-const col=()=>COLORS.find(c=>c.id===st.col);const ed=()=>EDS.find(e=>e.id===st.ed);
-
-/* routing */
-const VIEWS=['home','shop','personalities','app','about','support','checkout'];
-let want3d=false;
-function route(){let h=location.hash.slice(1);if(h==='how')h='app';const v=VIEWS.includes(h)?h:'home';
- if(v==='checkout'&&!st.cart.length){location.hash='shop';return}
- document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
- document.body.classList.toggle('co',v==='checkout');
- $('nav').classList.remove('open');openCart(false);
- if(v!=='shop')$('sticky').classList.remove('on');
- if(v==='checkout'){$('coMain').hidden=false;$('coDone').hidden=true;renderCheckout()}
- if(v==='shop'&&want3d){want3d=false;show3d();requestAnimationFrame(()=>$('stage').scrollIntoView({block:'center'}))}else window.scrollTo(0,0)}
-addEventListener('hashchange',route);
-$('menuBtn').onclick=()=>$('nav').classList.toggle('open');
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go3d]');if(g){want3d=true;if(location.hash==='#shop'){e.preventDefault();route()}else if(g.tagName==='BUTTON')location.hash='shop'}});
-
-/* swatches */
-const swHTML=sel=>COLORS.map(c=>`<button class="sw${c.id===sel?' on':''}" data-c="${c.id}" aria-label="${c.name}"><span style="background:${c.hex}"></span></button>`).join('');
-function heroSw(){$('heroSw').innerHTML=swHTML(st.col)+`<span class="swl">${col().name}</span>`}
-function setColor(id){st.col=id;const im=$('heroImg');const n=new Image();n.src=`${id}-front.webp`;n.decode().catch(()=>{}).then(()=>{im.src=n.src;im.alt=`LORE-1 in ${col().name}, three-quarter view`});heroSw();renderProduct();recolor3d()}
-$('heroSw').onclick=e=>{const b=e.target.closest('[data-c]');if(b)setColor(b.dataset.c)};
-
-/* home */
-$('tiers').innerHTML=EDS.map(e=>`<div class="tier${e.tag?' pop':''}">${e.tag?`<span class="tag">${e.tag}</span>`:''}<h3>${e.name}</h3><div class="pr">${pr(e.price)}</div><p class="sub2">${e.short}</p><ul>${e.list.map(l=>`<li>${l}</li>`).join('')}</ul><a class="btn${e.tag?'':' ghost'}" href="#shop" data-ed="${e.id}">${e.price?'choose '+e.name:'get the free files'}</a></div>`).join('');
-$('colorGrid').innerHTML=COLORS.map(c=>`<button class="cc" data-c="${c.id}"><div class="ph"><img src="${c.id}-side.webp" alt="LORE-1 in ${c.name}" width="900" height="1000" loading="lazy"></div><b>${c.name}</b><span>${c.tub?'full gloss, colour-matched base':'kit or assembled'}</span></button>`).join('');
-$('colorGrid').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;if(st.ed==='files')st.ed='kit';st.img=0;setColor(b.dataset.c);location.hash='shop'};
-$('parts').innerHTML=PARTS.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('');
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ed]');if(a){st.ed=a.dataset.ed;st.img=0;renderProduct()}});
-
-/* product gallery */
-const imgs=()=>{const c=st.col;const L=[{src:`${c}-front.webp`,l:'front view'},{src:`${c}-side.webp`,l:'three-quarter view'}];if(c==='white')L.push({src:'white-profile.webp',l:'side profile'},{src:'white-low.webp',l:'tracked base'});L.push({src:'inside.webp',l:'inside'});return L};
-let in3d=false;
-function renderProduct(){
- const e=ed(),c=col();
- $('price').textContent=e.price?money(e.price)+' USD':'free';
- $('priceSub').textContent=e.price?'shipping and taxes calculated at checkout':'free download · you supply the parts';
- $('stockTxt').textContent=e.price?'made to order in small batches':'free and open, yours to print and remix';
- $('edName').textContent=e.name;
- $('eds').innerHTML=EDS.map(x=>`<button class="ed${x.id===st.ed?' on':''}" data-pick="${x.id}"><span><b>${x.name}</b><small>${x.short}</small></span><span class="p">${pr(x.price)}</span></button>`).join('');
- $('colorOpt').style.display=e.colors?'':'none';
- $('colName').textContent=c.name;$('pSw').innerHTML=swHTML(st.col);
- $('box').innerHTML='<ul>'+e.box.map(b=>`<li>${b}</li>`).join('')+'</ul>';
- $('addBtn').textContent=e.price?'add to cart':'get the free files';$('buyNow').style.display=e.price?'':'none';
- const I=imgs();if(st.img>=I.length)st.img=0;
- $('track').innerHTML=I.map((i,k)=>`<div class="slide"><img src="${i.src}" alt="LORE-1 in ${c.name}, ${i.l}" width="900" height="1000" ${k?'loading="lazy"':''}></div>`).join('');
- $('thumbs').innerHTML=I.map((i,k)=>`<button class="th${!in3d&&k===st.img?' on':''}" data-k="${k}" aria-label="${i.l}"><img src="${i.src}" alt="" loading="lazy"></button>`).join('')+`<button class="th t3d${in3d?' on':''}" id="th3d" aria-label="view in 3D">3D</button>`;
- $('vlabel').textContent=in3d?'3D · drag to spin':I[st.img].l;
- $('stTxt').textContent=`${e.name}${e.colors?' · '+c.name:''} · ${pr(e.price)}`;
- $('stImg').src=`${e.colors?st.col:'white'}-front.webp`;
- requestAnimationFrame(()=>{const t=$('track');t.scrollTo({left:t.clientWidth*st.img,behavior:'instant'})});
-}
-$('specs').innerHTML=SPECS.map(s=>`<li>${s}</li>`).join('');
-$('eds').onclick=e=>{const b=e.target.closest('[data-pick]');if(b){st.ed=b.dataset.pick;renderProduct()}};
-$('pSw').onclick=e=>{const b=e.target.closest('[data-c]');if(b)setColor(b.dataset.c)};
-function go(k){hide3d();const n=imgs().length;st.img=(k+n)%n;const t=$('track');t.scrollTo({left:t.clientWidth*st.img,behavior:'smooth'});syncThumb()}
-function syncThumb(){document.querySelectorAll('#thumbs .th').forEach((b,k)=>b.classList.toggle('on',in3d?b.id==='th3d':k===st.img));$('vlabel').textContent=in3d?'3D · drag to spin':imgs()[st.img].l}
-$('thumbs').onclick=e=>{const b=e.target.closest('.th');if(!b)return;if(b.id==='th3d')show3d();else go(+b.dataset.k)};
-$('prev').onclick=()=>go(st.img-1);$('next').onclick=()=>go(st.img+1);
-$('track').addEventListener('scroll',()=>{const t=$('track'),k=Math.round(t.scrollLeft/t.clientWidth);if(k!==st.img){st.img=k;syncThumb()}},{passive:true});
-addEventListener('keydown',e=>{if(!$('v-shop').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft')go(st.img-1);if(e.key==='ArrowRight')go(st.img+1)});
-const qv=()=>Math.max(1,Math.min(9,parseInt($('qty').value)||1));
-$('qm').onclick=()=>$('qty').value=Math.max(1,qv()-1);$('qp').onclick=()=>$('qty').value=Math.min(9,qv()+1);
-if('IntersectionObserver' in window){new IntersectionObserver(([en])=>{const on=$('v-shop').classList.contains('on')&&!en.isIntersecting&&en.boundingClientRect.top<0;$('sticky').classList.toggle('on',on);$('sticky').setAttribute('aria-hidden',!on)}).observe($('addBtn'))}
-
-/* 3D viewer, loaded only when asked */
-let mvP=null,mv=null;
-const MV='https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
-function loadMV(){if(!mvP)mvP=new Promise((res,rej)=>{const s=document.createElement('script');s.type='module';s.src=MV;s.onload=res;s.onerror=rej;document.head.appendChild(s)}).then(()=>customElements.whenDefined('model-viewer'));return mvP}
-function show3d(){in3d=true;const box=$('mvBox');box.classList.add('on');$('stage').classList.add('is3d');syncThumb();
- if(!mv){box.innerHTML='<div class="mvload" id="mvLoad">loading the 3D model…</div>';
-  loadMV().then(()=>{mv=document.createElement('model-viewer');
-   Object.entries({src:'lore1.glb',alt:'interactive 3D model of LORE-1','camera-controls':'','touch-action':'pan-y','auto-rotate':'','auto-rotate-delay':'1500','rotation-per-second':'18deg','camera-orbit':'-28deg 80deg auto','shadow-intensity':'1','shadow-softness':'.9',exposure:'1.05','environment-image':'neutral','interaction-prompt':'none',ar:'','ar-modes':'webxr scene-viewer quick-look','ar-scale':'fixed'}).forEach(([k,v])=>mv.setAttribute(k,v));
-   mv.innerHTML='<button slot="ar-button" class="arbtn">view on your desk (AR)</button><div slot="progress-bar"></div>';
-   mv.addEventListener('progress',ev=>{const l=$('mvLoad');if(l)l.textContent=`loading the 3D model… ${Math.round(ev.detail.totalProgress*100)}%`});
-   mv.addEventListener('load',()=>{const l=$('mvLoad');if(l)l.remove();recolor3d()});
-   mv.addEventListener('error',()=>{const l=$('mvLoad');if(l)l.textContent='the 3D model could not load here. try reloading the page.'});
-   box.appendChild(mv)}).catch(()=>{box.innerHTML='<div class="mvload">the 3D viewer could not load. check your connection and try again.</div>';mvP=null})}}
-function hide3d(){if(!in3d)return;in3d=false;$('mvBox').classList.remove('on');$('stage').classList.remove('is3d');syncThumb()}
-function recolor3d(){if(!mv||!mv.model)return;const c=col();const set=(n,lin,mt,ro)=>{const m=mv.model.getMaterialByName(n);if(!m)return;const p=m.pbrMetallicRoughness;p.setBaseColorFactor([...lin,1]);p.setMetallicFactor(mt);p.setRoughnessFactor(ro)};set('LORE white',c.lin,c.m,c.r);if(c.tub)set('LORE tub',c.lin,c.m,c.r);else set('LORE tub',[0.03,0.033,0.039],0,.5)}
-
-/* cart */
-function addItem(open){const e=ed();const c=e.colors?st.col:'';const key=e.id+'|'+c;const l=st.cart.find(x=>x.key===key);const q=e.price?qv():1;if(l)l.q=e.price?Math.min(9,l.q+q):1;else st.cart.push({key,ed:e.id,col:c,q});save();renderCart();if(open)go2co();else openCart(true)}
-function addPers(n){const key='p|'+n;const l=st.cart.find(x=>x.key===key);if(!l)st.cart.push({key,kind:'p',n,q:1});save();renderCart();if(location.hash==='#checkout')renderCheckout()}
-$('addBtn').onclick=()=>addItem(false);$('buyNow').onclick=()=>addItem(true);$('stAdd').onclick=()=>addItem(false);
-const lineInfo=l=>{if(l.kind==='p'){const p=PERS.find(x=>x.n===l.n)||PERS[0];return{img:`<div class="im" style="background:#111318"><svg viewBox="0 0 84 56" style="width:78%">${EYES[p.e]}</svg></div>`,t:`${l.n} personality`,s:`${p.m} model · ships when released`}}const e=EDS.find(x=>x.id===l.ed),c=COLORS.find(x=>x.id===l.col);return{img:`<div class="im"><img src="${l.col||'white'}-front.webp" alt=""></div>`,t:`LORE-1 · ${e.name}`,s:c?c.name:'digital download'}};
-const subtotal=()=>st.cart.reduce((a,l)=>a+lp(l)*l.q,0);
-const hasRobot=()=>st.cart.some(l=>!l.kind);const physical=()=>st.cart.some(l=>!l.kind&&l.ed!=='files');
-function renderCart(){
- const n=st.cart.reduce((a,l)=>a+l.q,0);$('cnt').textContent=n||'';
- if(!st.cart.length){$('lines').innerHTML='<div class="empty"><p>your cart is empty.</p><p style="margin-top:16px"><a class="btn" href="#shop">shop LORE-1</a></p></div>';$('ups').innerHTML='';$('foot').style.display='none';return}
- $('foot').style.display='';
- $('lines').innerHTML=st.cart.map((l,i)=>{const f=lineInfo(l);const fixed=l.kind==='p'||l.ed==='files';return `<div class="li">${f.img}<div><b>${f.t}</b><small>${f.s}</small>${fixed?'':`<div class="q"><button data-d="${i}" data-v="-1" aria-label="decrease">−</button><span style="width:24px;text-align:center">${l.q}</span><button data-d="${i}" data-v="1" aria-label="increase">+</button></div>`}<button class="rm" data-r="${i}">remove</button></div><b>${lp(l)?'$'+(lp(l)*l.q).toFixed(2):'free'}</b></div>`}).join('');
- const ups=hasRobot()?PERS.filter(p=>p.s!=='included'&&!st.cart.some(l=>l.n===p.n)).slice(0,2):[];
- $('ups').innerHTML=ups.length?'<h4>pairs well with</h4>'+ups.map(p=>`<div class="up"><span class="fc"><svg viewBox="0 0 84 56">${EYES[p.e]}</svg></span><div>${p.n}<small>${p.t} · ${p.m} · $${PPRICE}</small></div><button data-up="${p.n}">add</button></div>`).join(''):'';
- $('sub').textContent=money(subtotal());
- $('checkout').textContent=subtotal()?'check out':'get my free files';
-}
-$('lines').onclick=e=>{const d=e.target.closest('[data-d]'),r=e.target.closest('[data-r]');if(d){const l=st.cart[+d.dataset.d];l.q=Math.max(1,Math.min(9,l.q+ +d.dataset.v))}if(r)st.cart.splice(+r.dataset.r,1);save();renderCart()};
-$('ups').onclick=e=>{const b=e.target.closest('[data-up]');if(b){addPers(b.dataset.up);toast(`added ${b.dataset.up}`)}};
-function openCart(o){$('drawer').classList.toggle('on',o);$('scrim').classList.toggle('on',o)}
-$('cartBtn').onclick=()=>openCart(true);$('closeCart').onclick=()=>openCart(false);
-$('scrim').onclick=()=>{openCart(false);$('search').classList.remove('on')};
-function go2co(){openCart(false);location.hash='checkout'}
-$('checkout').onclick=go2co;
-addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);$('search').classList.remove('on');$('scrim').classList.remove('on')}});
-
-/* checkout */
-function renderCheckout(){
- const phys=physical();
- $('shipSec').hidden=!phys;$('methodSec').hidden=!phys;
- $('coDigital').textContent=phys?'':'everything in this order is digital';
- document.querySelectorAll('#shipSec input[required]').forEach(i=>i.disabled=!phys);
- $('methods').innerHTML=phys?`<label><span class="l"><input type="radio" name="ship" value="batch" ${st.ship==='batch'?'checked':''}><span>batch shipping<small>ships when your batch is finished</small></span></span><span>rate shown before payment</span></label>`:'';
- $('sumLines').innerHTML=st.cart.map(l=>{const f=lineInfo(l);return `<div class="sumline"><div class="im"${l.kind==='p'?' style="background:#111318"':''}>${f.img.replace(/^<div class="im"[^>]*>|<\/div>$/g,'')}<i>${l.q}</i></div><div><b>${f.t}</b><small>${f.s}</small></div><b>${lp(l)?'$'+(lp(l)*l.q).toFixed(2):'free'}</b></div>`}).join('');
- const s=subtotal();
- $('sumRows').innerHTML=`<div><span>subtotal</span><span>${money(s)}</span></div>${phys?'<div><span>shipping</span><span class="sub2">calculated at payment</span></div>':''}<div><span>taxes</span><span class="sub2">${s?'calculated at payment':'none'}</span></div><div class="tot"><span>total</span><span><small>USD</small>${s?'$'+s.toFixed(2):'free'}</span></div>`;
- $('moTot').textContent=s?'$'+s.toFixed(2):'free';
- $('placeBtn').textContent=s?'review order':'get my free files';
-}
-$('moTog').onclick=()=>{const o=$('sumBody').classList.toggle('open');$('moTogT').textContent=o?'hide order summary ▴':'show order summary ▾'};
-$('discForm').onsubmit=e=>{e.preventDefault();const v=$('discCode').value.trim();$('discMsg').textContent=v?`codes aren't active yet. "${v}" will work when orders open, if it's valid.`:''};
-function setStep(n){document.querySelectorAll('#steps span').forEach((s,i)=>s.classList.toggle('on',i===n))}
-$('coForm').addEventListener('focusin',e=>{const id=e.target.id||'';setStep(/coEmail|coNews/.test(id)?1:e.target.name==='ship'?2:/^co/.test(id)?1:1)});
-$('coForm').onsubmit=e=>{e.preventDefault();let ok=true,first=null;
- $('coForm').querySelectorAll('input[required]:not([disabled])').forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value));i.closest('.fld').classList.toggle('bad',bad);if(bad){ok=false;first=first||i}});
- if(!ok){first.focus();return}
- setStep(3);
- const s=subtotal();const name=$('coFirst').value.trim();
- $('doneTxt').innerHTML=s?`thanks${name?', '+esc(name):''}. this is where your order would be placed. checkout isn't connected yet, so nothing was charged and nothing was sent. when orders open, you'll pay securely at this step and get a confirmation at ${esc($('coEmail').value)}.`:`thanks${name?', '+esc(name):''}. in the live store, the download link for the source files goes to ${esc($('coEmail').value)}. this preview doesn't send email yet.`;
- $('coMain').hidden=true;$('coDone').hidden=false;window.scrollTo(0,0)};
-$('coForm').addEventListener('input',e=>{const f=e.target.closest('.fld');if(f)f.classList.remove('bad')});
-$('doneHome').onclick=()=>{st.cart=[];save();renderCart()};
-
-/* personalities */
-const CATS=['all','companions','playful','productivity','calm','creative','learning','0.5B','1.5B'];
-function renderPers(){
- $('filt').innerHTML=CATS.map(c=>`<button class="${c===st.filter?'on':''}" data-f="${c}">${/B$/.test(c)?c+' models':c}</button>`).join('');
- $('pgrid').innerHTML=PERS.filter(p=>st.filter==='all'||p.c===st.filter||p.m===st.filter).map(p=>{const inc=p.s==='included',inCart=st.cart.some(l=>l.n===p.n);return `<div class="pc"><div class="scr" style="background:${TINT[p.c]}"><div><svg viewBox="0 0 84 56">${EYES[p.e]}</svg></div></div><div class="bd"><span class="tg">${p.t} · ${p.c}${inc?'':' · coming soon'}</span><h3>${p.n}</h3><span class="sz${p.m==='1.5B'?' big':''}">${p.m} · ${SIZE[p.m]}</span><p>${p.d}</p><div class="row"><span class="stt">${inc?'included':'$'+PPRICE}</span>${inc?'<a class="btn ghost" href="#shop">comes with LORE-1</a>':`<button class="btn${inCart?' ghost':''}" data-p="${p.n}">${inCart?'in cart':'add to cart'}</button>`}</div></div></div>`}).join('');
-}
-$('filt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.filter=b.dataset.f;renderPers()}};
-$('pgrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;addPers(b.dataset.p);renderPers();toast(`added ${b.dataset.p} to cart`)};
-
-/* support */
-const FAQ=[['does LORE-1 need the internet?','no cloud service is used to listen or reply. speech recognition and the personality model run on your own phone or computer through the companion app.'],['what does the robot do on its own?','LORE-1 is the body: microphone, speaker, face display, head and arm servos and tank tracks. the thinking happens in the app on your phone or computer, which keeps the robot small and light enough to drive around.'],['which edition should i get?','the source files are free if you have a 3D printer and want to source parts yourself. the build kit if you enjoy assembling. assembled if you want it ready out of the box.'],['does it really drive around?','yes. two small gearmotors drive TPU tank tracks, so it can turn in place and roll across your desk. the longer you have it, the more it learns its surroundings and finds its own way around.'],['can i print my own shell?','yes. the shell files are free and open, so you can reprint, repair or remix the body in any colour.'],['how are orders shipped?','units are made in small batches and ship when a batch is finished. shipping regions, rates and timing are shown before you pay.']];
-$('faq').innerHTML=FAQ.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><div class="bd">${f[1]}</div></details>`).join('');
-document.querySelectorAll('form[data-sub]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.reset();toast("you're on the list for the next batch")}));
-$('contact').addEventListener('submit',e=>{e.preventDefault();$('cok').textContent='thanks. this preview store does not send messages yet, so nothing was delivered.';$('contact').reset()});
-
-/* search */
-const IDX=[['LORE-1 desktop companion','shop'],['free source files','shop'],['build kit','shop'],['assembled LORE-1','shop'],['3D model and AR','shop'],['companion app','app'],['phone or computer','app'],['memory and privacy','app'],['personalities','personalities'],['about the maker','about'],['shipping and faq','support'],...PERS.map(p=>[p.n+' personality','personalities'])];
-$('searchBtn').onclick=()=>{$('search').classList.add('on');$('scrim').classList.add('on');setTimeout(()=>$('q').focus(),50)};
-$('q').addEventListener('input',()=>{const q=$('q').value.toLowerCase().trim();$('sres').innerHTML=q?IDX.filter(x=>x[0].toLowerCase().includes(q)).map(x=>`<a href="#${x[1]}">${x[0]}</a>`).join('')||'<p class="sub2" style="padding:12px 4px">no matches</p>':''});
-$('sres').onclick=e=>{if(e.target.closest('a')){$('search').classList.remove('on');$('scrim').classList.remove('on');$('q').value='';$('sres').innerHTML=''}};
-
-if(document.getElementById('inside'))$('inside').innerHTML=SPECS.slice(0,8).map(s=>`<li>${s}</li>`).join('');
-heroSw();renderProduct();renderCart();renderPers();route();
-}
-</script>
+<dialog id="cart" aria-labelledby="cartTitle"><div class="cart-top"><h2 id="cartTitle">your cart</h2><button class="icon" data-close aria-label="close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cart-list" id="cartList"></div><div class="cart-foot" id="cartFoot"><div><span>subtotal</span><span id="cartSum"></span></div><a class="btn main" href="#checkout">check out</a><p class="small">payments aren't on yet, so checkout is a preview.</p></div></dialog>
+<dialog id="search" aria-label="search"><div class="wrap"><input id="q" type="search" placeholder="what are you looking for?" aria-label="search the store" autocomplete="off"><div id="results" aria-live="polite"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 </body>
 </html>
