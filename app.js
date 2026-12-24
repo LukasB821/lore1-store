@@ -240,7 +240,7 @@ function markPhoto() {
   const on3d = $('stage').classList.contains('is3d');
   all('#thumbs .thumb').forEach((b, i) => !on3d && i === state.photo ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   $('shotName').textContent = on3d ? 'drag to turn' : PHOTOS[state.photo][1];
-  $('stage').classList.toggle('up-close', !on3d && PHOTOS[state.photo][0] === 'face');   // darker behind the button there
+  $('desk').hidden = !(on3d && viewer && viewer.canActivateAR);   // only on phones that can do AR
   $('spin').textContent = on3d ? 'back to photos' : 'spin it in 3D';
 }
 function goPhoto(i) {
@@ -283,13 +283,13 @@ function show3d() {
   viewerScript.then(() => {
     if (viewer) return;
     viewer = document.createElement('model-viewer');
-    const set = {src:'lore1.glb', alt:'3D model of LORE-1, drag to turn it', 'camera-controls':'', 'touch-action':'pan-y', 'camera-orbit':'-28deg 80deg 118%', 'shadow-intensity':'1', 'shadow-softness':'.9', exposure:'1.05', 'environment-image':'neutral', 'interaction-prompt':'none', ar:'', 'ar-modes':'webxr scene-viewer quick-look', 'ar-scale':'fixed'};
+    const set = {src:'lore1.glb', alt:'3D model of LORE-1, drag to turn it', 'camera-controls':'', 'touch-action':'pan-y', 'camera-orbit':'-28deg 80deg auto', 'shadow-intensity':'1', 'shadow-softness':'.9', exposure:'1.05', 'environment-image':'neutral', 'interaction-prompt':'none', ar:'', 'ar-modes':'webxr scene-viewer quick-look', 'ar-scale':'fixed'};
     if (!calm) Object.assign(set, {'auto-rotate':'', 'auto-rotate-delay':'1500', 'rotation-per-second':'18deg'});
     for (const k in set) viewer.setAttribute(k, set[k]);
-    viewer.innerHTML = '<button slot="ar-button" class="ar">see it on my desk</button><div slot="progress-bar"></div>';
+    viewer.innerHTML = '<span slot="ar-button" hidden></span><div slot="progress-bar"></div>';   // our own button sits below the picture
     const note = $('viewer').firstChild;
     viewer.addEventListener('progress', e => { note.textContent = `waking it up… ${Math.round(e.detail.totalProgress * 100)}%` });
-    viewer.addEventListener('load', () => { note.remove(); tint3d() });
+    viewer.addEventListener('load', () => { note.remove(); tint3d(); markPhoto() });
     viewer.addEventListener('error', () => { note.textContent = 'the 3D model didn’t load. the photos are still good.'; $('viewer').prepend(note) });
     $('viewer').append(viewer);
   }).catch(() => { viewerScript = null; $('viewer').innerHTML = '<div class="loading">the 3D viewer didn’t load. check your connection and try again.</div>' });
@@ -304,6 +304,7 @@ function tint3d() {
   paint('LORE white', c.lin, c.metal, c.rough);
   if (c.tub) paint('LORE tub', c.lin, c.metal, c.rough); else paint('LORE tub', [.03, .033, .039], 0, .5);
 }
+$('desk').onclick = () => viewer.activateAR();
 $('spin').onclick = () => $('stage').classList.contains('is3d') ? hide3d() : show3d();
 
 /* ---------- personalities ---------- */
