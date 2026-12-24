@@ -179,7 +179,7 @@ function setColor(id) {
 }
 function paintColor() {
   const c = color(), hero = $('heroImg'), src = c.id + '-34.webp';
-  root.style.setProperty('--tint', c.hex);
+  root.style.setProperty('--tint', c.hex); root.style.setProperty('--on-tint', /black|pink|blue/.test(c.id) ? '#fff' : '#101217');
   all('[data-dots] .dot').forEach(b => b.setAttribute('aria-pressed', b.dataset.color === c.id));
   all('[data-colorname]').forEach(b => b.textContent = c.name);
   $('loreImg').src = src;
@@ -197,7 +197,7 @@ function filesButton(cls) {
 }
 function renderHome() {
   all('[data-dots]').forEach(d => {
-    d.innerHTML = COLORS.map(c => `<button type="button" class="dot" data-color="${c.id}" aria-label="${c.name}"><span style="background:${c.hex}"></span></button>`).join('') + (d.closest('.stand') ? '<b data-colorname aria-live="polite"></b>' : '');
+    d.innerHTML = COLORS.map(c => `<button type="button" class="dot" data-color="${c.id}" aria-label="${c.name}" style="--c:${c.hex}"><span></span></button>`).join('') + (d.closest('.stand') ? '<b data-colorname aria-live="polite"></b>' : '');
   });
   // first sign of interest in a color: fetch the others, so every switch after that is instant
   all('[data-dots]').forEach(d => d.addEventListener('pointerenter', () => COLORS.forEach(c => warm(c.id + '-34.webp')), {once:true}));
@@ -240,8 +240,8 @@ function markPhoto() {
   const on3d = $('stage').classList.contains('is3d');
   all('#thumbs .thumb').forEach((b, i) => !on3d && i === state.photo ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   $('shotName').textContent = on3d ? 'drag to turn' : PHOTOS[state.photo][1];
-  $('desk').hidden = !(on3d && viewer && viewer.canActivateAR);   // only on phones that can do AR
-  $('spin').textContent = on3d ? 'back to photos' : 'spin it in 3D';
+  $('flat').setAttribute('aria-pressed', !on3d); $('spin').setAttribute('aria-pressed', on3d);
+  $('looks').style.setProperty('--at', on3d ? 1 : 0);
 }
 function goPhoto(i) {
   hide3d(); i = (i + PHOTOS.length) % PHOTOS.length;
@@ -270,16 +270,30 @@ new IntersectionObserver(([e]) => { buySeen = e.isIntersecting; updateSticky() }
 new IntersectionObserver(([e]) => { footSeen = e.isIntersecting; updateSticky() }).observe(document.querySelector('footer'));
 
 /* ---------- 3D (nothing loads until someone asks for it) ---------- */
-let viewer, viewerScript;
+let viewer, viewerScript, wantsDesk = false;
+// AR ("on my desk") is offered on every phone and tablet. decided once, so the switch never changes size while you use it
+const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const canDesk = apple || /android/i.test(navigator.userAgent);
+function showDesk(yes) { $('desk').hidden = !yes; $('looks').style.setProperty('--n', yes ? 3 : 2) }
+showDesk(canDesk);
+async function toDesk() {
+  wantsDesk = false;
+  // the viewer works out AR support a moment after the model loads, so give it that moment
+  const until = Date.now() + 1500;
+  while (!viewer.canActivateAR && Date.now() < until) await new Promise(ok => setTimeout(ok, 100));
+  if (viewer.canActivateAR) viewer.activateAR();
+  else toast(apple ? 'this browser can’t do AR. try the page in safari' : 'this browser can’t do AR. try the page in chrome');
+}
 function show3d() {
   $('stage').classList.add('is3d'); markPhoto();
   if (viewer) return;
   $('viewer').innerHTML = '<div class="loading">waking it up…</div>';
-  viewerScript ||= new Promise((ok, bad) => {
+  // a beat first, so the switch finishes sliding before the phone gets busy loading
+  viewerScript ||= new Promise(ok => setTimeout(ok, calm ? 0 : 400)).then(() => new Promise((ok, bad) => {
     const s = document.createElement('script'); s.type = 'module';
     s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
     s.onload = ok; s.onerror = bad; document.head.append(s);
-  });
+  }));
   viewerScript.then(() => {
     if (viewer) return;
     viewer = document.createElement('model-viewer');
@@ -289,12 +303,12 @@ function show3d() {
     viewer.innerHTML = '<span slot="ar-button" hidden></span><div slot="progress-bar"></div>';   // our own button sits below the picture
     const note = $('viewer').firstChild;
     viewer.addEventListener('progress', e => { note.textContent = `waking it up… ${Math.round(e.detail.totalProgress * 100)}%` });
-    viewer.addEventListener('load', () => { note.remove(); tint3d(); markPhoto() });
+    viewer.addEventListener('load', () => { note.remove(); tint3d(); $('stage').classList.add('ready'); if (wantsDesk) toDesk() });
     viewer.addEventListener('error', () => { note.textContent = 'the 3D model didn’t load. the photos are still good.'; $('viewer').prepend(note) });
     $('viewer').append(viewer);
   }).catch(() => { viewerScript = null; $('viewer').innerHTML = '<div class="loading">the 3D viewer didn’t load. check your connection and try again.</div>' });
 }
-function hide3d() { if ($('stage').classList.contains('is3d')) { $('stage').classList.remove('is3d'); markPhoto() } }
+function hide3d() { wantsDesk = false; if ($('stage').classList.contains('is3d')) { $('stage').classList.remove('is3d'); markPhoto() } }
 function tint3d() {
   if (!viewer || !viewer.model) return;
   const c = color(), paint = (name, lin, metal, rough) => {
@@ -304,8 +318,9 @@ function tint3d() {
   paint('LORE white', c.lin, c.metal, c.rough);
   if (c.tub) paint('LORE tub', c.lin, c.metal, c.rough); else paint('LORE tub', [.03, .033, .039], 0, .5);
 }
-$('desk').onclick = () => viewer.activateAR();
-$('spin').onclick = () => $('stage').classList.contains('is3d') ? hide3d() : show3d();
+$('desk').onclick = () => { if ($('stage').classList.contains('ready')) return toDesk(); wantsDesk = true; show3d() };
+$('flat').onclick = hide3d;
+$('spin').onclick = show3d;
 
 /* ---------- personalities ---------- */
 function renderPacks() {

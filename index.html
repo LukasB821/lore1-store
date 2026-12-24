@@ -15,10 +15,10 @@
 <link rel="icon" href="icon.png?v=e77a0e94">
 <link rel="apple-touch-icon" href="icon.png?v=e77a0e94">
 <link rel="preload" href="sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6c7dc0c4">
+<link rel="stylesheet" href="style.css?v=a57a9ffe">
 <script>/* pick the page before the first paint, so there's no flash of the home page */
 (function(){var h=location.hash.slice(1);if(h=='how')h='app';document.documentElement.dataset.v=/^(home|shop|personalities|app|about|support|checkout)$/.test(h)?h:'home'})()</script>
-<script src="app.js?v=f91468bc" defer></script>
+<script src="app.js?v=9e21de42" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" id="skip">skip to the robot</a>
@@ -126,7 +126,7 @@
         <span class="tagline" id="shotName" aria-live="polite"></span>
       </div>
       <div class="thumbs"><button class="arrow" id="prev" aria-label="previous photo">←</button><span id="thumbs" style="display:contents"></span><button class="arrow" id="next" aria-label="next photo">→</button></div>
-      <div class="looks"><button class="water" id="spin">spin it in 3D</button><button class="water" id="desk" hidden>see it on my desk</button></div>
+      <div class="looks" id="looks" role="group" aria-label="ways to look at it"><i class="lens" aria-hidden="true"></i><button id="flat">photos</button><button id="spin">spin in 3D</button><button id="desk" hidden>on my desk</button></div>
     </div>
     <div>
       <h1 tabindex="-1">LORE-&#8288;1</h1>
