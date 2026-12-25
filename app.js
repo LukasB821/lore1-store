@@ -285,15 +285,78 @@ async function toDesk() {
   const until = Date.now() + 1500;
   while (!viewer.canActivateAR && Date.now() < until) await new Promise(ok => setTimeout(ok, 100));
   if (!atDesk) return;
+  if (!viewer.canActivateAR) { letDown('not here'); return toast(apple ? 'this browser can’t do AR. try the page in safari' : 'this browser can’t do AR. try the page in chrome') }
   // android only opens AR right after a tap. if loading took too long, ask for one more
-  if (viewer.canActivateAR && !apple && navigator.userActivation && !navigator.userActivation.isActive) { setDesk(false); toast('it’s ready. tap “on my desk” once more'); return }
-  if (viewer.canActivateAR) { viewer.activateAR(); deskTimer = setTimeout(() => setDesk(false), 6000) }
-  else { setDesk(false); toast(apple ? 'this browser can’t do AR. try the page in safari' : 'this browser can’t do AR. try the page in chrome') }
+  if (!apple && navigator.userActivation && !navigator.userActivation.isActive) { setDesk(false); return toast('it’s ready. tap “on my desk” once more') }
+  openAR();
 }
-// "on my desk" stays selected while AR opens, and goes back to 3D once you return
-let deskTimer;
-function setDesk(on) { clearTimeout(deskTimer); if (atDesk !== on) { atDesk = on; markPhoto() } }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && atDesk && !wantsDesk) setDesk(false) });
+
+/* ---------- did AR open, or did they change their mind? ----------
+   "on my desk" stays selected while AR opens. coming back from AR quietly returns to 3D.
+   cancelling it gets a reaction. android tells us about a cancel, iphones don't, so there we go by
+   the page getting focus again, the next touch, or a few seconds without anything happening */
+let deskWatch = null, saidNo = false;
+function setDesk(on) {
+  if (deskWatch) { deskWatch.abort(); deskWatch = null }
+  mend(); if (atDesk !== on) { atDesk = on; markPhoto() }
+}
+async function openAR() {
+  const watch = deskWatch = new AbortController(), on = {signal:watch.signal}, start = Date.now();
+  let left = false, blurred = false;
+  saidNo = false;
+  const no = () => { if (!watch.signal.aborted && !left) letDown('oh. okay.') };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) left = true; else if (left) setDesk(false) }, on);
+  viewer.addEventListener('ar-status', e => { if (/started/.test(e.detail.status)) left = true; else if (left && /not-presenting/.test(e.detail.status)) setDesk(false) }, on);
+  addEventListener('ar-refused', no, on);
+  try { await viewer.activateAR() } catch { return no() }
+  if (watch.signal.aborted) return;
+  addEventListener('blur', () => { blurred = true }, on);
+  addEventListener('focus', () => { if (blurred) setTimeout(no, 250) }, on);
+  document.addEventListener('pointerdown', e => { if (Date.now() - start > 500 && !e.target.closest('#looks')) no() }, {...on, capture:true});
+  const quiet = setInterval(() => { if (watch.signal.aborted) return clearInterval(quiet); if (!left && document.hasFocus() && Date.now() - start > 6000) no() }, 500);
+}
+if (navigator.xr && navigator.xr.requestSession) {
+  const ask = navigator.xr.requestSession.bind(navigator.xr);
+  navigator.xr.requestSession = (...args) => ask(...args).catch(err => { saidNo = true; dispatchEvent(new Event('ar-refused')); throw err });
+}
+
+/* the highlight takes a "no" personally: it shakes its head, sags a little and shuffles back to "spin in 3D" */
+let falling = null;
+function mend() {
+  if (!falling) return;
+  falling.abort(); falling = null;
+  const lens = $('looks').firstChild;
+  $('looks').style.overflow = lens.style.transition = ''; $('desk').textContent = 'on my desk';
+  [$('desk'), lens].forEach(x => x.getAnimations().forEach(m => m.cancel()));
+}
+async function letDown(words) {
+  if (calm || !atDesk) return setDesk(false);
+  if (deskWatch) { deskWatch.abort(); deskWatch = null }
+  mend();
+  const me = falling = new AbortController(), gone = () => me.signal.aborted, wait = ms => new Promise(ok => setTimeout(ok, ms));
+  const L = $('looks'), lens = L.firstChild, label = $('desk');
+  const say = (text, out = 140) => { label.animate([{opacity:1}, {opacity:0}], {duration:out, fill:'forwards'}); setTimeout(() => { if (gone()) return; label.getAnimations().forEach(m => m.cancel()); label.textContent = text; label.animate([{opacity:0}, {opacity:1}], {duration:240}) }, out) };
+  const letGo = () => { lens.style.transition = 'none'; atDesk = false; markPhoto(); lens.style.transition = 'none' };   // selected state moves to 3D, the highlight itself is animated by hand
+  const both = (frames, o) => { lens.animate(frames.map(f => ({...f, transform:`translateX(100%) ${f.transform}`})), o); label.animate(frames, o) };
+  L.classList.remove('opening'); L.style.overflow = 'visible';
+
+  both([0, -7, 7, -7, 6, -3, 0].map(x => ({transform:`translateX(${x}px) rotate(${x * .25}deg)`, easing:'ease-in-out'})), {duration:720});
+  await wait(720); if (gone()) return;
+  lens.animate([{transform:'translateX(100%)'}, {transform:'translateX(100%) translateY(2px) scale(.97,.86)'}], {duration:240, easing:'ease-out', fill:'forwards'});
+  await wait(330); if (gone()) return;
+  say(words); letGo();
+  lens.animate([
+    {transform:'translateX(100%) translateY(2px) scale(.97,.86)', easing:'cubic-bezier(.4,0,.5,1)'},
+    {transform:'translateX(62%) translateY(2px) scale(1,.84)', offset:.4, easing:'cubic-bezier(.4,0,.5,1)'},
+    {transform:'translateX(56%) translateY(2px) scale(.97,.86)', offset:.52, easing:'cubic-bezier(.4,0,.4,1)'},
+    {transform:'translateX(0) translateY(1px) scale(.98,.9)', offset:.88, easing:'ease-out'},
+    {transform:'none'}], {duration:1050});
+  await wait(1050);
+  if (gone()) return;
+  lens.getAnimations().forEach(m => m.cancel()); lens.style.transition = L.style.overflow = '';
+  await wait(600); if (gone()) return;
+  say('on my desk', 150); await wait(420); falling = null;
+}
 function show3d() {
   $('stage').classList.add('is3d'); markPhoto();
   if (viewer) return;
@@ -314,7 +377,8 @@ function show3d() {
     const note = $('viewer').firstChild;
     viewer.addEventListener('progress', e => { note.textContent = `waking it up… ${Math.round(e.detail.totalProgress * 100)}%` });
     viewer.addEventListener('load', () => { note.remove(); tint3d(); $('stage').classList.add('ready'); if (wantsDesk) toDesk() });
-    viewer.addEventListener('ar-status', e => { if (/started/.test(e.detail.status)) clearTimeout(deskTimer); else if (/not-presenting|failed/.test(e.detail.status)) setDesk(false) });
+    // after a cancel the viewer would try google's own AR app right away. no means no
+    const go = viewer.activateAR.bind(viewer); viewer.activateAR = () => { if (saidNo) { saidNo = false; return Promise.resolve() } return go() };
     viewer.addEventListener('error', () => { note.textContent = 'the 3D model didn’t load. the photos are still good.'; $('viewer').prepend(note) });
     $('viewer').append(viewer);
   }).catch(() => { viewerScript = null; $('viewer').innerHTML = '<div class="loading">the 3D viewer didn’t load. check your connection and try again.</div>' });
@@ -329,7 +393,7 @@ function tint3d() {
   paint('LORE white', c.lin, c.metal, c.rough);
   if (c.tub) paint('LORE tub', c.lin, c.metal, c.rough); else paint('LORE tub', [.03, .033, .039], 0, .5);
 }
-$('desk').onclick = () => { if ($('stage').classList.contains('ready')) return toDesk(); wantsDesk = true; setDesk(true); show3d() };
+$('desk').onclick = () => { const ready = $('stage').classList.contains('ready'); wantsDesk = !ready; setDesk(true); show3d(); if (ready) toDesk() };
 
 // tap once to look around, tap again (or tap any photo) to go back
 $('spin').onclick = () => { if ($('stage').classList.contains('is3d') && !atDesk) return hide3d(); wantsDesk = false; setDesk(false); show3d() };
